@@ -1,0 +1,21 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Databases and logs
+data/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+
+# Generated
+.venv/
+__pycache__/
+*.pyc
+node_modules/
