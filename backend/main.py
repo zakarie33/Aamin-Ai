@@ -17,9 +17,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from . import pipeline, store
-from .scenarios import list_scenarios, create_context, SCENARIOS
+from . import media, pipeline, reputation, store
+from .scenarios import list_scenarios, create_context, own_message_sender, SCENARIOS
 from .agent import api_key, model_name
 from .stream import Stream
 
@@ -31,6 +32,7 @@ stream = Stream()
 @asynccontextmanager
 async def lifespan(app):
     store.init()
+    reputation.sync_all()
     if os.getenv("AAMIN_STREAM_AUTOSTART", "").strip() == "1":
         stream.start()
     yield
@@ -77,6 +79,7 @@ class RunRequest(BaseModel):
     sms: str | None = Field(default=None, max_length=1000)
     amount: float | None = Field(default=None, ge=0, le=100000, allow_inf_nan=False)
     device: Literal["Basic phone", "Smartphone"] | None = None
+    input_type: Literal["text", "screenshot", "voice_note"] = "text"
 
     @field_validator("sms")
     @classmethod
@@ -90,6 +93,17 @@ class DecisionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["simulate_hold", "escalate", "dismiss"]
     note: str = Field(default="Reviewed in the demonstration.", max_length=500)
+
+    @field_validator("note")
+    @classmethod
+    def check_note(cls, value):
+        return clean_text(value) or "Reviewed in the demonstration."
+
+class ThreatDecisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    action: Literal["block_sender", "monitor", "close", "lift_block"]
+    note: str = Field(default="Reviewed in the demonstration.", max_length=500)
+    spoofing_considered: bool = False
 
     @field_validator("note")
     @classmethod
@@ -124,13 +138,43 @@ def usage():
 
 @app.post("/api/run")
 def run(req: RunRequest):
-    if req.scenario_id not in SCENARIOS:
+    own = req.scenario_id == "own_message"
+    if not own and req.scenario_id not in SCENARIOS:
         raise HTTPException(404, "Unknown scenario")
+    if own and not req.sms:
+        raise HTTPException(422, "Write or upload a message first.")
+    if not own and req.input_type != "text":
+        raise HTTPException(422, "Uploaded messages must be checked as your own message.")
     limit_runs()
-    ctx = create_context(req.scenario_id, req.sms, req.amount, "amount" in req.model_fields_set)
+    ctx = create_context(req.scenario_id, req.sms, req.amount, "amount" in req.model_fields_set,
+                         {"sender": own_message_sender()} if own else None)
+    ctx["input_type"] = req.input_type
     if req.device is not None:
         ctx["device"] = req.device
     return pipeline.investigate(ctx, source="manual")
+
+@app.post("/api/extract/{kind}")
+async def extract(kind: Literal["screenshot", "voice_note"], request: Request, synthetic: bool = False):
+    """Read the text of an uploaded file. The raw file goes to OpenRouter and is never stored here."""
+    if not synthetic:
+        raise HTTPException(422, "Confirm that the file contains made-up data only.")
+    if not api_key():
+        raise HTTPException(503, "Reading files needs the live AI model, which is not configured. Type the message instead.")
+    limit, data = media.LIMITS[kind], bytearray()
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > limit:
+            raise HTTPException(413, f"The file is too large. The limit is {limit // 1_000_000} MB.")
+    try:
+        media.sniff(kind, bytes(data))
+    except media.MediaError as e:
+        raise HTTPException(415, str(e))
+    limit_runs()
+    result, usage = await run_in_threadpool(media.extract, kind, bytes(data))
+    await run_in_threadpool(store.log_usage, "extract:" + kind, usage)
+    if "error" in result:
+        raise HTTPException(502, result["error"] + " You can type the message instead.")
+    return result
 
 @app.get("/api/activity")
 def activity(after: int = Query(default=0, ge=0, le=2**53), case_id: str | None = Query(default=None, max_length=32)):
@@ -161,7 +205,21 @@ def decision(case_id: str, req: DecisionRequest):
         raise HTTPException(409, str(e))
     latest = case["history"][-1]
     store.add_activity(case_id, "decision", {k: latest[k] for k in ("action", "note", "actor", "from_status", "to_status")})
+    reputation.sync(case["context"]["sender"])  # dismissing a case can lower the sender's count
     return case
+
+@app.get("/api/threats")
+def threats():
+    return reputation.report()
+
+@app.post("/api/threats/{file_id}/decision")
+def threat_decision(file_id: str, req: ThreatDecisionRequest):
+    try:
+        return reputation.decide(file_id, req.action, req.note, req.spoofing_considered)
+    except KeyError:
+        raise HTTPException(404, "Red File not found")
+    except ValueError as e:
+        raise HTTPException(409, str(e))
 
 @app.delete("/api/cases")
 def reset():

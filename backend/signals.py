@@ -7,6 +7,8 @@ normalised text in which repeated letters are collapsed, so common Somali spelli
 import re
 import unicodedata
 
+from .links import analyze_links
+
 _HOMOGLYPHS = str.maketrans("аеорсухіѕ’‘`´", "aeopcyxis''''")
 _REPEATED = re.compile(r"(?<!\\)([a-z])\1+")
 
@@ -216,9 +218,6 @@ _IMPERSONATE = _rx(rf"\b(?:waa|ahay|nahay|socda|socdaa|tirsan|this\s+is|i\s+am|i
 _ORG_SENDER = _rx(rf"{_ORG}|official")
 _CLICK = _rx(r"\b(?:fur|guji|riix|gal|booqo|click|open|tap|visit)\b")
 _URGENT = _rx(r"\b(?:degdeg|dhaqso|hadda|markiiba|urgent\w*|immediately|asap)\b")
-_URL = re.compile(r"\b(?:h[tx]{2}ps?://|www\.)\S+|"
-                  r"\b(?:[a-z0-9-]+\.)+(?:com|net|org|info|ly|so|me|co|io|app|xyz|top|site|online|click|link|shop|live|gl|gd)\b(?:/\S*)?")
-_RISKY_URL = re.compile(r"(?:bit\.ly|tinyurl|t\.co/|goo\.gl|is\.gd|cutt\.ly|rb\.gy|xn--|@|://\d{1,3}(?:\.\d{1,3}){3})")
 
 
 def detect(sms, sender="", verified=False):
@@ -226,7 +225,7 @@ def detect(sms, sender="", verified=False):
     raw = normalize(sms)
     text = _affirmative(raw)
     clauses = _clauses(text)
-    urls = _URL.findall(re.sub(r"\s*\[\.\]\s*", ".", _clean(sms)))
+    urls = analyze_links(sms)
     credential = _asks_credential(raw)
     refund = _is_refund(raw)
     threat = bool(_THREAT.search(raw))
@@ -241,10 +240,10 @@ def detect(sms, sender="", verified=False):
     if credential:
         add("credential_request", "high", "Asks for a PIN, password or security code")
     if urls:
-        risky = (credential or threat or prize or impersonation or any(_RISKY_URL.search(u) for u in urls)
+        risky = (credential or threat or prize or impersonation or any(u["suspicious"] for u in urls)
                  or (not verified and bool(_CLICK.search(text))))
         add("phishing_link" if risky else "link", "high" if risky else "medium",
-            "Suspicious link combined with other pressure or disguise" if risky else "Contains a link that was not checked")
+            "Suspicious link, or a link combined with pressure" if risky else "Contains a link that was not checked")
     if prize:
         bait = payment or bool(urls)
         add("advance_fee" if bait else "prize_claim", "high" if bait else "medium",

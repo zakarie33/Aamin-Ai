@@ -9,6 +9,7 @@ from unittest.mock import patch
 import httpx
 from fastapi.testclient import TestClient
 
+from tests.support import fast_database
 from backend import main, pipeline, store
 
 JSON = {"Content-Type": "application/json"}
@@ -19,7 +20,7 @@ class ApiTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.db = Path(tmp.name) / "test.db"
-        for p in (patch.object(store, "DB", self.db), patch.dict(os.environ, {"OPENROUTER_API_KEY": ""})):
+        for p in (fast_database(), patch.object(store, "DB", self.db), patch.dict(os.environ, {"OPENROUTER_API_KEY": ""})):
             p.start()
             self.addCleanup(p.stop)
         main._runs.clear()

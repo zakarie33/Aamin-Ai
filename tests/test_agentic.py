@@ -226,7 +226,8 @@ class StreamScriptTests(unittest.TestCase):
             if ctx["customer"] == "DEMO-106":
                 self.assertIn("recurring_pattern", codes(r))
         self.assertEqual([("low", None), ("high", "refund_no_credit"), ("medium", "refund_other_payer"), ("high", "refund_no_credit"),
-                          ("high", "refund_no_credit"), ("medium", "refund_unconfirmed"), ("high", "credential"), ("medium", None)], seen)
+                          ("high", "refund_no_credit"), ("medium", "refund_unconfirmed"), ("high", "credential"), ("medium", None),
+                          ("high", "credential"), ("high", "phishing")], seen)
 
 
 if __name__ == "__main__":

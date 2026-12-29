@@ -60,3 +60,31 @@ def choose(risk, rules, results):
         return None  # only an unknown sender: worth a review, but no grounds to alarm the customer
     tone, text, english = ALERTS[kind]
     return {"type": kind, "tone": tone, "text": text, "english": english}
+
+
+# Steps for the customer. Fixed text, like the alerts, and also waiting for review by a fluent speaker.
+_STEPS = {
+    "no_secret": ("Cidna ha siin PIN-kaaga ama koodhkaaga.", "Give your PIN or code to no one."),
+    "no_link": ("Ha furin linkiga, hana soo dejin barnaamij.", "Do not open the link or download any app."),
+    "no_money": ("Ha dirin wax lacag ah ilaa aad hubiso.", "Send no money until you have checked."),
+    "check_balance": ("Haraagaaga adigu iska hubi; ha ku kalsoonaan fariinta.", "Check your balance yourself; do not rely on the message."),
+    "ask_provider": ("Adeeg-bixiyahaaga ka wac lambarka rasmiga ah, ee ha wicin lambarka fariinta.", "Call your provider on its official number, not the number in the message."),
+    "call_person": ("Si toos ah ula hadal qofka, adigoo isticmaalaya lambar aad hore u taqaannay.", "Speak to the person directly, using a number you already knew."),
+    "no_prize": ("Abaal-marin run ah lacag looma bixiyo.", "A real prize does not ask you to pay first."),
+    "already": ("Haddii aad hore u bixisay PIN ama lacag, isla markiiba wac adeeg-bixiyahaaga.", "If you already gave a PIN or sent money, call your provider at once."),
+    "stay_alert": ("Natiijadani ma caddaynayso in fariintu ammaan tahay. Feejignow.", "This result does not prove the message is safe. Stay alert."),
+}
+_GUIDES = {
+    "credential": ("no_secret", "ask_provider", "already"), "phishing": ("no_link", "no_secret", "ask_provider", "already"),
+    "advance_fee": ("no_prize", "no_money", "already"), "impersonation": ("no_money", "no_secret", "ask_provider", "already"),
+    "refund_no_credit": ("check_balance", "no_money", "ask_provider", "already"), "refund_other_payer": ("no_money", "check_balance", "ask_provider"),
+    "refund_unconfirmed": ("check_balance", "no_money", "ask_provider"), "payment_request": ("no_money", "call_person", "already"),
+    "unmatched_payment": ("check_balance", "ask_provider"), "unverified_claim": ("no_secret", "no_link", "ask_provider"),
+    "model_concern": ("no_money", "no_secret", "ask_provider", "already"),
+}
+
+
+def guidance(risk, alert):
+    """What the customer should do now, for every result."""
+    keys = _GUIDES[alert["type"]] if alert else ("stay_alert", "no_secret") if risk == "low" else ("no_secret", "no_money", "stay_alert")
+    return [{"so": _STEPS[k][0], "en": _STEPS[k][1]} for k in keys]

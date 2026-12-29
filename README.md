@@ -17,7 +17,7 @@ OPENROUTER_API_KEY=YOUR_PRIVATE_KEY
 OPENROUTER_MODEL=google/gemini-3-flash-preview
 ```
 
-OpenRouter keys: https://openrouter.ai/keys . Set a small credit limit for this demo. Choose a currently available model with tool calling support if the default model changes. Verify the live connection by running a scenario and checking that the completed case shows **OpenRouter agent** and shows the tools chosen by the agent. "Configured" just means a key exists; it is not proof of a successful request.
+OpenRouter keys: https://openrouter.ai/keys . Set a small credit limit for this demo. Choose a currently available model with tool calling support if the default model changes. Verify the live connection by running a scenario and checking that the investigation shows **Live AI model + rules**, a **Live AI model** result, and checks marked **Chosen by the live model**. "Configured" just means a key exists; it is not proof of a successful request.
 
 If no key is configured, the app deliberately uses a local, deterministic **offline rules** baseline. If a live request fails, it labels the fallback instead of pretending the model succeeded. The rules baseline is not a trained ML model.
 
@@ -33,18 +33,45 @@ notepad .env
 
 For macOS/Linux: create the venv using `python3 -m venv .venv`; run `.venv/bin/python -m pip install -r requirements.txt`, copy the environment template using `cp .env.example .env`, then run `.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
 
+## Core features
+
+| Feature | How it works | Needs the live model |
+|---|---|---|
+| **Message scanner** | Pick an example or **Write my own**. Local rules always run; the live model adds its own verdict. | No, but detection is much weaker without it |
+| **Suspicious links** (`backend/links.py`) | Finds look-alike company names, hidden destinations, app downloads, disguised addresses and more. Links are never opened. | No |
+| **Screenshot analysis** (`backend/media.py`) | The model reads the text (PNG, JPEG, WebP). You check it, then it is investigated like any message. | Yes |
+| **Voice note analysis** (`backend/media.py`) | The model turns speech into text (MP3, WAV, OGG, M4A, FLAC; up to 8 MB). You check it, then it is investigated. | Yes |
+| **Risk and guidance** (`backend/alerts.py`) | Low, medium or high risk with evidence, a Somali SMS, and steps to follow in Somali and English. | No |
+
+Uploaded files are sent to OpenRouter **unmasked**, because hidden numbers cannot be masked inside a picture or recording. Use made-up files only; the screen asks you to confirm this. Files are held in memory for one request and never saved. The web page redraws pictures first, which removes hidden data such as location. Only the words are analysed: Aamin does not judge whether a picture was edited or a voice was faked. This is separate from the simulated calls, which are still metadata only.
+
+Your own messages get a new unknown sender and an empty simulated account, so they never add to an example sender's record or a Red File. Because the sender is unknown, their result is never lower than medium.
+
 ## Automatic stream demo
 
-Click **Start stream** on the Overview page. Synthetic SMS, call metadata and transfers arrive one by one and trigger investigations without further input. The **Live investigation** panel shows the real steps as they are recorded: tools chosen, evidence, risk changes, alerts and analyst decisions. The feed plays 8 incidents once and stops. While the screen follows the stream, decisions are locked so a case cannot change under the analyst's cursor; click **Pause following** to decide.
+Open **Stream** and click **Start stream**. Synthetic SMS, call metadata and transfers arrive one by one and trigger investigations without further input. The radar and stage list are driven only by steps the backend recorded: tools chosen, evidence, risk changes and alerts. Steps can arrive faster than they can be read, so the screen paces them and labels this **Playing back recorded steps**. The feed plays 10 incidents once and stops. To decide on a case, click its number or **Review and decide**; it opens on the **Cases** page, which never changes selection by itself.
 
-With a live model, one pass runs 8 investigations and spends OpenRouter credit. To start the feed with the server, set `AAMIN_STREAM_AUTOSTART=1` in `.env` (off by default).
+With a live model, one pass runs 10 investigations and spends OpenRouter credit. To start the feed with the server, set `AAMIN_STREAM_AUTOSTART=1` in `.env` (off by default).
+
+## Sender reputation and Red Files
+
+Aamin keeps a record of every sender across all saved cases (`backend/reputation.py`). In the stream, `DEMO-901` reaches its fourth separate incident on incident 10, which opens a **Red File** and writes a **simulated** provider report. The **Threats** page shows the sender, patterns, incidents, evidence, dates and recommended actions.
+
+- **What counts:** final risk is high and the case's own message or ledger evidence supports it. Case history alone, or a model opinion without evidence, does not count.
+- **Counted once:** replays and near-identical messages to the same customer. The same text sent to another customer is a new incident.
+- **Dismissed cases** and replays of them never count. If a dismissal lowers the count after a report, a correction is recorded and blocking is unavailable below the limit.
+- **Spoofing:** a name that has ever been a verified sender gets a spoofing alert instead. It can never be blocked, because the real owner is probably a victim too.
+- **People decide:** blocking needs an analyst and a confirmation that spoofing was considered. It is simulated and never changes a transfer.
+- **Limit:** set `AAMIN_RED_FILE_THRESHOLD` in `.env` (2 to 100). The default is 4: the first incident and three more. Restart the server after changing it.
+
+Provider reports hold the sender ID, counts, patterns, dates, case IDs and recommended actions. They never include message text or customer IDs, and nothing is sent anywhere.
 
 ## Demo script
 
-1. In Overview, choose **Fake refund request** and run the investigation. The simulator generates an SMS, call metadata and a pending transfer.
+1. On **Investigate**, choose **Fake refund request** and click **Investigate message**. The simulator generates an SMS, call metadata and a pending transfer.
 2. Aamin checks the synthetic ledger: no matching incoming $150 credit. It also checks caller/sender reputation and linked events. View the message, evidence and the tool execution log.
 3. The case generates a warning in Somali and renders it as an SMS on a basic phone preview. This is simulated delivery, not a live SMS.
-4. Observe the proposed action, then click **Simulate hold** as the demo analyst. The pending synthetic transfer status changes only after approval.
+4. Observe the proposed action, then click **Hold the transfer** as the demo analyst. The pending synthetic transfer status changes only after approval.
 5. Run **Genuine payment** to show a negative control. The evidence matches and the local baseline clears the case. Run **Uncertain refund claim** to show that a matching amount alone does not validate a refund request.
 6. Explain that actual network access would require formal service-provider integration, permission, a data-protection assessment, and production security controls.
 
@@ -73,6 +100,7 @@ For frontend changes, install Node.js 20.19+ or 22.12+, then:
 ```bash
 cd frontend
 npm ci
+npm test
 npm run build
 ```
 
@@ -85,6 +113,17 @@ python -m unittest discover -s tests -v
 ```
 
 The suite covers the four synthetic scenarios, amount extraction, Somali/English negation and spelling variants, scam content from verified senders, mocked provider retries, timeouts and fallback, input validation, localhost protection, usage logging, dynamic tool selection, payer tracing, cross-case memory, alerts, the automatic stream, decision history and the approval boundary. It never calls the real provider. Real-model quality, latency, Somali-language robustness and production false-positive rates still need validation with an authorized key and a larger labelled dataset.
+
+## Detection evaluation
+
+`evaluation/` holds 150 labelled synthetic messages (60 development, 90 held-out) and measures the rules, the LLM verdict and the final system separately. Read [evaluation/REPORT.md](evaluation/REPORT.md) for the scores, confusion matrices, errors and limits.
+
+```bash
+python -m evaluation.evaluate          # rules only, no network
+python -m evaluation.evaluate --live   # also the OpenRouter agent; about 550 requests, $0.33 when last run
+```
+
+The figures describe invented messages only. **Do not present them as real-world accuracy.** Tune detectors on the development data; once held-out errors are used for tuning, write a new held-out set.
 
 ## Security and production boundaries
 

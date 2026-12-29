@@ -1,5 +1,6 @@
 """Synthetic fixtures. No real customer numbers, payment accounts or call recordings."""
 from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 from .signals import resolve_amounts
 
@@ -37,6 +38,17 @@ SCENARIOS = {
     },
 }
 
+# A message supplied by the user. It must not inherit an example's sender, reports or ledger.
+OWN_MESSAGE = {
+    "title": "Your own message", "customer": "DEMO-100", "device": "Basic phone", "sender": "", "sms": "", "amount": None,
+    "verified_sender": False, "reports": 0, "call": False, "call_count": 0, "has_pending": False, "ledger": []}
+
+
+def own_message_sender():
+    """A new sender each time, so unrelated messages are never blamed on one sender."""
+    return "UNKNOWN-" + uuid4().hex[:6].upper()
+
+
 def list_scenarios():
     return [{"id": k, "title": v["title"], "description": v["description"], "device": v["device"],
              "sms": v["sms"], "amount": v["amount"]} for k, v in SCENARIOS.items()]
@@ -58,11 +70,16 @@ STREAM = [
     ("pin_request", {}),
     ("pin_request", {"title": "Unknown sender, ordinary message", "customer": "DEMO-108", "sender": "DEMO-906", "reports": 0,
                      "call": False, "sms": "Salaan, kulanku waa berri subaxnimo."}),
+    # DEMO-901 again, with new customers and methods: its third and fourth separate incidents.
+    ("pin_request", {"title": "PIN request, repeated sender", "customer": "DEMO-109", "sender": "DEMO-901", "reports": 3,
+                     "sms": "Akoonkaaga waa la xirayaa caawa. Noo soo dir PIN-kaaga si aan u furno."}),
+    ("pin_request", {"title": "Phishing link, repeated sender", "customer": "DEMO-110", "sender": "DEMO-901", "reports": 3, "call": False,
+                     "sms": "Akoonkaaga waa la xiray. Guji http://furitaan.example si aad u furto."}),
 ]
 
 def create_context(scenario_id, sms=None, amount=None, override_amount=False, overrides=None):
     import copy
-    source = copy.deepcopy({**SCENARIOS[scenario_id], **(overrides or {})})
+    source = copy.deepcopy({**(OWN_MESSAGE if scenario_id == "own_message" else SCENARIOS[scenario_id]), **(overrides or {})})
     now = datetime.now(timezone.utc)
     source["sms"] = sms if sms is not None else source["sms"]
     if override_amount:

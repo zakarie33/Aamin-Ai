@@ -6,6 +6,7 @@ from typing import Any
 import httpx
 
 from . import alerts, openrouter
+from .links import analyze_links
 from .memory import find_related
 from .signals import detect, is_refund, redact, resolve_amounts
 
@@ -353,6 +354,13 @@ def describe_message(rules):
             "tone": "bad" if any(x["severity"] == "high" for x in found) else "warn" if found else "neutral"}
 
 
+def describe_links(links):
+    if not links:
+        return []
+    detail = " ".join(f"{x['host']}: {'; '.join(x['reasons']) or 'nothing suspicious in the address, but it was not opened'}." for x in links)
+    return [{"label": "Links", "detail": detail, "tone": "bad" if any(x["suspicious"] for x in links) else "warn"}]
+
+
 def analyze(ctx: dict[str, Any], *, client=None, history=(), emit=None):
     """Investigate one incident. `emit(kind, **data)` receives each step as it actually happens."""
     key, model = api_key(), model_name()
@@ -415,9 +423,10 @@ def analyze(ctx: dict[str, Any], *, client=None, history=(), emit=None):
     if alert:
         report("alert", type=alert["type"], tone=alert["tone"], text=alert["text"], delivery="simulated")
     report("recommendation", text=recommendation, needs_analyst=risk != "low")
+    links = analyze_links(ctx["sms"])
     rows = {name: DESCRIBE[name](result) for name, result in results.items()}
     evidence = [*rows["verify_credit"], *rows["trace_payment_origin"], *rows["lookup_sender"], describe_message(rules),
-                *rows["correlate_events"], *rows["search_case_history"]]
+                *describe_links(links), *rows["correlate_events"], *rows["search_case_history"]]
     return {"risk": risk, "summary": winner["summary"], "explanation": winner["explanation"],
             "verdicts": {
                 "llm": {"status": "completed" if llm else "failed" if key else "not_configured", **(llm or {})},
@@ -430,4 +439,4 @@ def analyze(ctx: dict[str, Any], *, client=None, history=(), emit=None):
             "fallback_message": failure["message"] if failure else None,
             "usage": usage, "warning": alert["text"] if alert else None, "alert": alert,
             "alert_status": "simulated delivery" if alert else "not needed" if risk == "low" else "withheld: insufficient evidence",
-            "recommendation": recommendation}
+            "recommendation": recommendation, "links": links, "guidance": alerts.guidance(risk, alert)}

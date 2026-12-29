@@ -51,6 +51,22 @@ def init():
           id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT NOT NULL, at TEXT NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL
         )""")
         c.execute("CREATE INDEX IF NOT EXISTS activity_case ON activity (case_id)")
+        c.execute("""CREATE TABLE IF NOT EXISTS red_files (
+          id TEXT PRIMARY KEY, sender TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL, status TEXT NOT NULL,
+          reported_count INTEGER NOT NULL
+        )""")
+        c.execute("""CREATE TABLE IF NOT EXISTS red_file_decisions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT, red_file_id TEXT NOT NULL, at TEXT NOT NULL, actor TEXT NOT NULL,
+          action TEXT NOT NULL, note TEXT NOT NULL, from_status TEXT NOT NULL, to_status TEXT NOT NULL
+        )""")
+        # Simulated outbox. Nothing reads it to contact a real provider.
+        c.execute("""CREATE TABLE IF NOT EXISTS provider_escalations (
+          id INTEGER PRIMARY KEY AUTOINCREMENT, red_file_id TEXT NOT NULL, at TEXT NOT NULL, kind TEXT NOT NULL,
+          summary TEXT NOT NULL, report TEXT NOT NULL
+        )""")
+        for table in ("red_file_decisions", "provider_escalations"):
+            c.execute(f"""CREATE TRIGGER IF NOT EXISTS {table}_no_update BEFORE UPDATE ON {table}
+              BEGIN SELECT RAISE(ABORT, 'Red File history cannot be changed'); END""")
         # Carry over decisions saved before the history table existed.
         for row in c.execute("""SELECT id, status, decision FROM cases WHERE decision IS NOT NULL
                                 AND id NOT IN (SELECT case_id FROM decisions)""").fetchall():
@@ -83,14 +99,21 @@ def save(case_id, context, analysis):
         c.execute("INSERT INTO cases VALUES (?, ?, ?, ?, ?, ?, ?)",
                   (case_id, timestamp, json.dumps(context, ensure_ascii=False),
                    json.dumps(analysis, ensure_ascii=False), status, None, timestamp))
-        usage = analysis.get("usage")
-        if usage:
-            c.execute("""INSERT INTO llm_usage (created_at, case_id, model, outcome, failure_code, requests, retries,
+        if analysis.get("usage"):
+            _log_usage(c, case_id, analysis["usage"], timestamp)
+    return get(case_id)
+
+def _log_usage(c, case_id, usage, timestamp):
+    c.execute("""INSERT INTO llm_usage (created_at, case_id, model, outcome, failure_code, requests, retries,
                          prompt_tokens, completion_tokens, cost, latency_ms)
                          VALUES (:created_at, :case_id, :model, :outcome, :failure_code, :requests, :retries,
                          :prompt_tokens, :completion_tokens, :cost, :latency_ms)""",
                       {**usage, "created_at": timestamp, "case_id": case_id})
-    return get(case_id)
+
+def log_usage(label, usage):
+    """Model use outside an investigation, such as reading a screenshot."""
+    with connect() as c:
+        _log_usage(c, label, usage, now())
 
 def usage_report(limit=50):
     with connect() as c:
@@ -159,5 +182,5 @@ def decide(case_id, action, note):
 
 def reset():
     with connect() as c:
-        for table in ("cases", "decisions", "activity"):
+        for table in ("cases", "decisions", "activity", "red_files", "red_file_decisions", "provider_escalations"):
             c.execute(f"DELETE FROM {table}")

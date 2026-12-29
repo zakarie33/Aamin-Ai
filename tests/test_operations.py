@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 
+from tests.support import fast_database
 from backend import main, pipeline, store
 from backend.scenarios import STREAM
 from backend.stream import Stream
@@ -19,7 +20,7 @@ class OperationsTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.stream = Stream(interval=0)
-        for p in (patch.object(store, "DB", Path(tmp.name) / "test.db"), patch.object(main, "stream", self.stream),
+        for p in (fast_database(), patch.object(store, "DB", Path(tmp.name) / "test.db"), patch.object(main, "stream", self.stream),
                   patch.dict(os.environ, {"OPENROUTER_API_KEY": "", "AAMIN_STREAM_AUTOSTART": ""})):
             p.start()
             self.addCleanup(p.stop)
