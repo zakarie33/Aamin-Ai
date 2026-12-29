@@ -9,7 +9,7 @@ from unittest.mock import patch
 import httpx
 from fastapi.testclient import TestClient
 
-from backend import main, store
+from backend import main, pipeline, store
 
 JSON = {"Content-Type": "application/json"}
 
@@ -94,10 +94,10 @@ class ApiTests(unittest.TestCase):
     def test_usage_log(self):
         self.run_case()
         self.assertEqual(0, self.client.get("/api/usage").json()["totals"]["runs"])  # offline runs cost nothing
-        real_analyze = main.analyze
+        real_analyze = pipeline.analyze
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "mock-secret-key"}), \
                 httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(401, text="private"))) as mock, \
-                patch.object(main, "analyze", lambda ctx: real_analyze(ctx, client=mock)):
+                patch.object(pipeline, "analyze", lambda ctx, **kwargs: real_analyze(ctx, client=mock, **kwargs)):
             case = self.run_case(sms="private message $5").json()
         report = self.client.get("/api/usage")
         self.assertEqual((1, 1), (report.json()["totals"]["runs"], report.json()["totals"]["failed"]))

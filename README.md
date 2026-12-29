@@ -17,7 +17,7 @@ OPENROUTER_API_KEY=YOUR_PRIVATE_KEY
 OPENROUTER_MODEL=google/gemini-3-flash-preview
 ```
 
-OpenRouter keys: https://openrouter.ai/keys . Set a small credit limit for this demo. Choose a currently available model with tool calling support if the default model changes. Verify the live connection by running a scenario and checking that the completed case shows **OpenRouter agent** and three tools executed by the agent. "Configured" just means a key exists; it is not proof of a successful request.
+OpenRouter keys: https://openrouter.ai/keys . Set a small credit limit for this demo. Choose a currently available model with tool calling support if the default model changes. Verify the live connection by running a scenario and checking that the completed case shows **OpenRouter agent** and shows the tools chosen by the agent. "Configured" just means a key exists; it is not proof of a successful request.
 
 If no key is configured, the app deliberately uses a local, deterministic **offline rules** baseline. If a live request fails, it labels the fallback instead of pretending the model succeeded. The rules baseline is not a trained ML model.
 
@@ -33,6 +33,12 @@ notepad .env
 
 For macOS/Linux: create the venv using `python3 -m venv .venv`; run `.venv/bin/python -m pip install -r requirements.txt`, copy the environment template using `cp .env.example .env`, then run `.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
 
+## Automatic stream demo
+
+Click **Start stream** on the Overview page. Synthetic SMS, call metadata and transfers arrive one by one and trigger investigations without further input. The **Live investigation** panel shows the real steps as they are recorded: tools chosen, evidence, risk changes, alerts and analyst decisions. The feed plays 8 incidents once and stops. While the screen follows the stream, decisions are locked so a case cannot change under the analyst's cursor; click **Pause following** to decide.
+
+With a live model, one pass runs 8 investigations and spends OpenRouter credit. To start the feed with the server, set `AAMIN_STREAM_AUTOSTART=1` in `.env` (off by default).
+
 ## Demo script
 
 1. In Overview, choose **Fake refund request** and run the investigation. The simulator generates an SMS, call metadata and a pending transfer.
@@ -47,14 +53,16 @@ For macOS/Linux: create the venv using `python3 -m venv .venv`; run `.venv/bin/p
 - **React / Vite** dashboard and feature-phone preview
 - **FastAPI** localhost API, with read-only investigation tools
 - **SQLite** persisted synthetic investigations and human decisions
-- **OpenRouter** configurable model, bounded tool-calling loop (maximum six rounds)
+- **OpenRouter** configurable model, bounded tool-calling loop (maximum six rounds and ten tool calls). The model picks which read-only checks to run; policy requires the ledger check for claimed amounts and the payer check for refunds. Checks it skips still run locally for the rules
 - **Telecom simulator** synthetic SMS, call metadata and wallet events
 - **Local rules** (`backend/signals.py`) transparent Somali/English patterns for amounts, credential requests, links, impersonation and refund claims
 - **Policy layer** deterministic minimum risk and explicit analyst approval for financial restrictions
 - **Separate verdicts** each case records the live-model verdict, the local-rules verdict and the final system risk with who decided it. The model can raise the rules' risk but never lower it. The analyst decision is recorded separately
-- **Somali alert template** safe text, generated from the risk decision, simulated delivery
+- **Cross-case memory** (`backend/memory.py`) links repeated senders, similar wording and repeated customers. Cleared, dismissed and replayed cases do not count, and earlier SMS text is never passed to the model
+- **Somali alerts** (`backend/alerts.py`) fixed templates per fraud type: a warning for strong evidence, a neutral caution for uncertain cases, and none when only the sender is unknown. The wording needs review by a fluent speaker
+- **Decision history** escalated cases accept a later decision; every decision is kept in an append-only table until the demo is reset
 
-Data flow: simulated telecom event → AI tool calls (verify_credit, lookup_sender, correlate_events) → evidence-grounded risk proposal → local policy check → simulated alert and case creation → analyst decision. Reports and temporal correlation are indicators, not proof.
+Data flow: simulated telecom event → AI-selected tool calls (verify_credit, trace_payment_origin, lookup_sender, correlate_events, search_case_history) → evidence-grounded risk proposal → local policy check → simulated alert and case creation → analyst decision. Reports and temporal correlation are indicators, not proof.
 
 ## Edit with Claude Code
 
@@ -76,7 +84,7 @@ Restart the FastAPI server if needed. For developer hot reload, run `npm run dev
 python -m unittest discover -s tests -v
 ```
 
-The suite covers the four synthetic scenarios, amount extraction, Somali/English negation and spelling variants, scam content from verified senders, mocked provider retries, timeouts and fallback, input validation, localhost protection, usage logging, persisted decisions and the approval boundary. It never calls the real provider. Real-model quality, latency, Somali-language robustness and production false-positive rates still need validation with an authorized key and a larger labelled dataset.
+The suite covers the four synthetic scenarios, amount extraction, Somali/English negation and spelling variants, scam content from verified senders, mocked provider retries, timeouts and fallback, input validation, localhost protection, usage logging, dynamic tool selection, payer tracing, cross-case memory, alerts, the automatic stream, decision history and the approval boundary. It never calls the real provider. Real-model quality, latency, Somali-language robustness and production false-positive rates still need validation with an authorized key and a larger labelled dataset.
 
 ## Security and production boundaries
 

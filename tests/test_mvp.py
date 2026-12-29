@@ -7,7 +7,7 @@ from unittest.mock import patch
 import httpx
 
 from backend.scenarios import SCENARIOS, create_context
-from backend.agent import analyze
+from backend.agent import TOOL_DESCRIPTIONS, analyze
 
 class AgentTests(unittest.TestCase):
     def test_four_fixtures_offline(self):
@@ -16,7 +16,7 @@ class AgentTests(unittest.TestCase):
                 result = analyze(create_context(name))
                 self.assertEqual(fixture["expected"], result["risk"])
                 self.assertEqual(result["mode"], "offline_rules")
-                self.assertEqual(len(result["trace"]), 3)
+                self.assertEqual({t["tool"] for t in result["trace"]}, set(TOOL_DESCRIPTIONS))
                 self.assertEqual(result["warning"] is not None, result["risk"] != "low")
 
     def test_model_tool_call_loop_and_policy_floor(self):
@@ -28,10 +28,10 @@ class AgentTests(unittest.TestCase):
             if len(calls) == 1:
                 message = {"role": "assistant", "content": None, "tool_calls": [
                     {"id": f"call_{i}", "type": "function", "function": {"name": n, "arguments":"{}"}}
-                    for i,n in enumerate(("verify_credit", "lookup_sender", "correlate_events"))]}
+                    for i,n in enumerate(TOOL_DESCRIPTIONS)]}
             else:
                 tool_messages = [m for m in payload["messages"] if m["role"] == "tool"]
-                self.assertEqual(len(tool_messages), 3)
+                self.assertEqual(len(tool_messages), len(TOOL_DESCRIPTIONS))
                 self.assertFalse(json.loads(tool_messages[0]["content"])["match"])
                 message = {"role":"assistant","content":json.dumps({"risk":"low","summary":"No issue","explanation":"Testing policy floor"})}
             return httpx.Response(200,json={"choices":[{"message":message}]})

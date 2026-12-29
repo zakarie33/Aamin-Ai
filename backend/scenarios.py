@@ -41,9 +41,28 @@ def list_scenarios():
     return [{"id": k, "title": v["title"], "description": v["description"], "device": v["device"],
              "sms": v["sms"], "amount": v["amount"]} for k, v in SCENARIOS.items()]
 
-def create_context(scenario_id, sms=None, amount=None, override_amount=False):
+# One pass of the simulated telecom feed. Each entry is a scenario with synthetic overrides.
+STREAM = [
+    ("genuine_credit", {}),
+    ("fake_refund", {}),
+    ("uncertain_refund", {}),
+    # The same sender approaches a second customer.
+    ("fake_refund", {"title": "Fake refund, repeated sender", "customer": "DEMO-105", "amount": 85,
+                     "sms": "Waxaan kuu diray $85 si khalad ah. Fadlan ii soo celi hadda."}),
+    # Similar wording from a new sender.
+    ("fake_refund", {"title": "Fake refund, recurring wording", "customer": "DEMO-106", "sender": "DEMO-905", "reports": 0,
+                     "amount": 95, "sms": "Waxaan kuu diray $95 si khalad ah. Fadlan ii soo celi lacagta."}),
+    ("uncertain_refund", {"title": "Refund request from the payer", "customer": "DEMO-107", "sender": "DEMO-713", "amount": 30,
+                          "sms": "Lacagta $30 waxaan u diray lambar khaldan. Ma ii soo celin kartaa? Ii soo celi fadlan.",
+                          "ledger": [{"id": "TX-04", "direction": "incoming", "amount": 30, "status": "completed", "counterparty": "DEMO-713"}]}),
+    ("pin_request", {}),
+    ("pin_request", {"title": "Unknown sender, ordinary message", "customer": "DEMO-108", "sender": "DEMO-906", "reports": 0,
+                     "call": False, "sms": "Salaan, kulanku waa berri subaxnimo."}),
+]
+
+def create_context(scenario_id, sms=None, amount=None, override_amount=False, overrides=None):
     import copy
-    source = copy.deepcopy(SCENARIOS[scenario_id])
+    source = copy.deepcopy({**SCENARIOS[scenario_id], **(overrides or {})})
     now = datetime.now(timezone.utc)
     source["sms"] = sms if sms is not None else source["sms"]
     if override_amount:

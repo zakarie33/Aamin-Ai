@@ -5,32 +5,36 @@ from threading import Lock
 from typing import Literal
 from urllib.parse import urlsplit
 from uuid import uuid4
-import logging
+import os
 import time
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from . import store
+from . import pipeline, store
 from .scenarios import list_scenarios, create_context, SCENARIOS
-from .agent import analyze, api_key, model_name
+from .agent import api_key, model_name
+from .stream import Stream
 
-log = logging.getLogger("uvicorn.error")
 LOCAL_HOSTS = ["127.0.0.1", "localhost"]
 RUNS_PER_MINUTE = 30
 _runs, _runs_lock = deque(), Lock()
+stream = Stream()
 
 @asynccontextmanager
 async def lifespan(app):
     store.init()
+    if os.getenv("AAMIN_STREAM_AUTOSTART", "").strip() == "1":
+        stream.start()
     yield
+    stream.stop(wait=5)
 
 app = FastAPI(title="Aamin AI – synthetic fraud prevention MVP", lifespan=lifespan)
 
@@ -126,26 +130,43 @@ def run(req: RunRequest):
     ctx = create_context(req.scenario_id, req.sms, req.amount, "amount" in req.model_fields_set)
     if req.device is not None:
         ctx["device"] = req.device
-    analysis = analyze(ctx)
-    case_id = "AG-" + uuid4().hex[:8].upper()
-    used = analysis["usage"]
-    if used:
-        log.info("OpenRouter case=%s model=%s outcome=%s failure=%s requests=%s retries=%s latency_ms=%s", case_id,
-                 used["model"], used["outcome"], used["failure_code"], used["requests"], used["retries"], used["latency_ms"])
-    return store.save(case_id, ctx, analysis)
+    return pipeline.investigate(ctx, source="manual")
+
+@app.get("/api/activity")
+def activity(after: int = Query(default=0, ge=0, le=2**53), case_id: str | None = Query(default=None, max_length=32)):
+    """Investigation steps since a cursor, plus what is running now. The dashboard polls this."""
+    # Read running cases first, so a case never looks finished before its last steps are visible.
+    active, status = pipeline.active_cases(), stream.status()
+    return {"items": store.activity(after, case_id), "active": active, "stream": status}
+
+@app.post("/api/stream/start")
+def start_stream():
+    limit_runs()
+    if not stream.start():
+        raise HTTPException(409, "The simulated stream is already running or still stopping.")
+    return stream.status()
+
+@app.post("/api/stream/stop")
+def stop_stream():
+    stream.stop()
+    return stream.status()
 
 @app.post("/api/cases/{case_id}/decision")
 def decision(case_id: str, req: DecisionRequest):
     try:
-        return store.decide(case_id, req.action, req.note)
+        case = store.decide(case_id, req.action, req.note)
     except KeyError:
         raise HTTPException(404, "Case not found")
     except ValueError as e:
         raise HTTPException(409, str(e))
+    latest = case["history"][-1]
+    store.add_activity(case_id, "decision", {k: latest[k] for k in ("action", "note", "actor", "from_status", "to_status")})
+    return case
 
 @app.delete("/api/cases")
 def reset():
-    store.reset()
+    if stream.status()["running"] or not pipeline.reset():
+        raise HTTPException(409, "The stream or an investigation is still running. Stop it and try again.")
     return {"ok": True}
 
 dist = ROOT / "frontend" / "dist"

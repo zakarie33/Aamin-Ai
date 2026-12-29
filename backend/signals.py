@@ -201,6 +201,10 @@ def _is_refund(raw):
     return bool(_REFUND.search(text) or (_MISTAKE.search(text) and (_MONEY.search(text) or _CREDIT.search(text))))
 
 
+def is_refund(sms):
+    return _is_refund(normalize(sms))
+
+
 _THREAT = _rx(r"\b(?:akoon|akown|account|xisaab|sim|wallet|lambar)\w*\b[^.!?]{0,50}"
               r"\b(?:xiray|xirmay|xiran|xirnaan|xirayaa|xiri|xirmi|hakiyay|hakinayaa|joojiyay|joojinayaa|"
               r"block\w*|suspend\w*|lock\w*|clos(?:e|ed|ing)|disabled|deactivat\w*|limited)\b")

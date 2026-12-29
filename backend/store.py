@@ -5,6 +5,9 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import memory
+
+OPEN_STATUSES = {"review", "escalated"}
 ROOT = Path(__file__).resolve().parents[1]
 DB = Path(os.environ.get("AAMIN_DB_PATH", str(ROOT / "data" / "aamin.sqlite3")))
 
@@ -36,6 +39,33 @@ def init():
           retries INTEGER NOT NULL, prompt_tokens INTEGER, completion_tokens INTEGER, cost REAL,
           latency_ms INTEGER NOT NULL
         )""")
+        c.execute("""CREATE TABLE IF NOT EXISTS decisions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT NOT NULL, at TEXT NOT NULL, actor TEXT NOT NULL,
+          action TEXT NOT NULL, note TEXT NOT NULL, from_status TEXT NOT NULL, to_status TEXT NOT NULL
+        )""")
+        c.execute("CREATE INDEX IF NOT EXISTS decisions_case ON decisions (case_id)")
+        # History is append-only; only an explicit demo reset removes it.
+        c.execute("""CREATE TRIGGER IF NOT EXISTS decisions_no_update BEFORE UPDATE ON decisions
+          BEGIN SELECT RAISE(ABORT, 'Decision history cannot be changed'); END""")
+        c.execute("""CREATE TABLE IF NOT EXISTS activity (
+          id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT NOT NULL, at TEXT NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL
+        )""")
+        c.execute("CREATE INDEX IF NOT EXISTS activity_case ON activity (case_id)")
+        # Carry over decisions saved before the history table existed.
+        for row in c.execute("""SELECT id, status, decision FROM cases WHERE decision IS NOT NULL
+                                AND id NOT IN (SELECT case_id FROM decisions)""").fetchall():
+            _record_decision(c, row["id"], json.loads(row["decision"]), "review", row["status"])
+
+def _record_decision(c, case_id, decision, before, after):
+    c.execute("INSERT INTO decisions (case_id, at, actor, action, note, from_status, to_status) VALUES (?, ?, ?, ?, ?, ?, ?)",
+              (case_id, decision["at"], decision["actor"], decision["action"], decision["note"], before, after))
+
+def _with_history(c, cases):
+    history = {}
+    for row in c.execute("SELECT * FROM decisions ORDER BY id"):
+        item = dict(row)
+        history.setdefault(item.pop("case_id"), []).append(item)
+    return [{**case, "history": history.get(case["id"], [])} for case in cases]
 
 def decode(row):
     if not row:
@@ -73,19 +103,43 @@ def usage_report(limit=50):
 
 def get(case_id):
     with connect() as c:
-        return decode(c.execute("SELECT * FROM cases WHERE id=?", (case_id,)).fetchone())
+        case = decode(c.execute("SELECT * FROM cases WHERE id=?", (case_id,)).fetchone())
+        return _with_history(c, [case])[0] if case else None
 
 def all_cases():
     with connect() as c:
-        return [decode(row) for row in c.execute("SELECT * FROM cases ORDER BY created_at DESC")]
+        return _with_history(c, [decode(row) for row in c.execute("SELECT * FROM cases ORDER BY created_at DESC")])
+
+def recent_records(limit=500):
+    """Earlier cases for cross-case memory, newest first."""
+    with connect() as c:
+        return [memory.record(decode(row)) for row in c.execute("SELECT * FROM cases ORDER BY created_at DESC LIMIT ?", (limit,))]
+
+def add_activity(case_id, kind, data):
+    with connect() as c:
+        c.execute("INSERT INTO activity (case_id, at, kind, data) VALUES (?, ?, ?, ?)",
+                  (case_id, now(), kind, json.dumps(data, ensure_ascii=False)))
+
+def activity(after=0, case_id=None, limit=300):
+    """Rows newer than `after`, oldest first. Without a cursor, the most recent rows."""
+    where, values = ("id > ? AND case_id = ?", [after, case_id]) if case_id else ("id > ?", [after])
+    order = "ASC" if after or case_id else "DESC"
+    with connect() as c:
+        rows = [dict(r) for r in c.execute(f"SELECT * FROM activity WHERE {where} ORDER BY id {order} LIMIT ?", [*values, limit])]
+    for row in rows:
+        row["data"] = json.loads(row["data"])
+    return sorted(rows, key=lambda r: r["id"])
 
 def decide(case_id, action, note):
     with connect() as c:
         case = decode(c.execute("SELECT * FROM cases WHERE id=?", (case_id,)).fetchone())
         if not case:
             raise KeyError("Case not found")
-        if case["status"] != "review":
+        before = case["status"]
+        if before not in OPEN_STATUSES:
             raise ValueError("This case is not pending review")
+        if before == "escalated" and action == "escalate":
+            raise ValueError("This case is already escalated")
         if action == "simulate_hold" and not case["context"]["has_pending"]:
             raise ValueError("No pending simulated transfer exists")
         status = {"simulate_hold": "held", "escalate": "escalated", "dismiss": "dismissed"}[action]
@@ -96,12 +150,14 @@ def decide(case_id, action, note):
                 if event["type"] == "TRANSFER" and event["status"] == "pending":
                     event["status"] = "held (simulated)"
         result = c.execute("""UPDATE cases SET status=?, decision=?, context=?, updated_at=?
-                     WHERE id=? AND status='review'""", (status, json.dumps(decision),
-                     json.dumps(case["context"], ensure_ascii=False), now(), case_id))
+                     WHERE id=? AND status=?""", (status, json.dumps(decision),
+                     json.dumps(case["context"], ensure_ascii=False), now(), case_id, before))
         if result.rowcount != 1:
             raise ValueError("Case already reviewed")
+        _record_decision(c, case_id, decision, before, status)
     return get(case_id)
 
 def reset():
     with connect() as c:
-        c.execute("DELETE FROM cases")
+        for table in ("cases", "decisions", "activity"):
+            c.execute(f"DELETE FROM {table}")
