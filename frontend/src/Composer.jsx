@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {FileAudio, Image, LoaderCircle, MessageSquareText, ScanSearch, Upload} from 'lucide-react';
+import {money} from './investigation.js';
 import {readFile} from './ui.jsx';
 
 const MODES = [['text', 'Message', MessageSquareText], ['screenshot', 'Screenshot', Image], ['voice_note', 'Voice', FileAudio]];
@@ -35,6 +36,7 @@ function FileReader({mode, form, setForm, cfg}) {
     {file && !state.done && <><label className="check-line"><input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)}/><span>This file is made up. It may be sent to the AI model, unmasked, to be read.</span></label>
       <button type="button" className="btn" onClick={read} disabled={!agreed || state.busy}>{state.busy && <LoaderCircle className="spin" size={18}/>}{state.busy ? f.busy : f.action}</button></>}
     <div aria-live="polite">{state.error && <p className="notice">{state.error}</p>}
+      {state.done?.amounts?.length > 0 && <p className="notice">Check the amount: Aamin {mode === 'voice_note' ? 'heard' : 'read'} <b>{state.done.amounts.map(money).join(', ')}</b>. If that is wrong, correct the text below.</p>}
       {state.done && <p className="fine">{state.done.truncated ? 'Only the first 1,000 characters are shown. Check the rest separately. ' : ''}{state.done.unclear ? 'Some words were not clear and are marked [unclear]. ' : ''}Compare the text with your file and correct any mistakes.</p>}</div>
   </div>;
 }

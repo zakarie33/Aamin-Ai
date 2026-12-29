@@ -11,6 +11,7 @@ import httpx
 
 from . import openrouter
 from .agent import api_key, model_name
+from .signals import extract_amounts
 
 MAX_TEXT = 1000  # same limit as a typed message
 LIMITS = {"screenshot": 5_000_000, "voice_note": 8_000_000}
@@ -23,7 +24,8 @@ PROMPTS = {
     "screenshot": "Read the message text in this phone screenshot. Include every message bubble, top to bottom. "
                   "Join lines that only wrapped on the screen, and keep each link in one piece; start a new line only for a new bubble. Leave out "
                   "the clock, battery, buttons and other phone interface text.\n" + _COMMON.format(what="image", missing="readable message text"),
-    "voice_note": "Transcribe the speech in this voice note.\n" + _COMMON.format(what="recording", missing="understandable speech"),
+    "voice_note": "Transcribe the speech in this voice note. Write numbers and amounts as the words that were spoken (for example "
+                  "'boqol iyo konton doolar'), not as digits. If a number is hard to hear, write [unclear] in its place.\n" + _COMMON.format(what="recording", missing="understandable speech"),
 }
 
 
@@ -88,6 +90,8 @@ def extract(kind, data, *, client=None):
         result = _parse(message.get("content"))
         result.update(truncated=len(result["text"]) > MAX_TEXT, unclear="[unclear]" in result["text"].lower(),
                       text=result["text"][:MAX_TEXT], model=model)
+        # Misheard amounts look perfectly normal in a transcript, so the person is asked to confirm each one.
+        result["amounts"] = list(dict.fromkeys(a["value"] for a in extract_amounts(result["text"]) if a["currency"] == "USD"))
     except Exception as exc:
         failure, safe = openrouter.classify(exc)
         result = {"error": safe}

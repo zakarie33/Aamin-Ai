@@ -132,6 +132,13 @@ class MediaTests(unittest.TestCase):
         self.reply = transcript("Xaqiiji: http://zaad-\nlogin.example/verify\nMahadsanid")
         self.assertEqual("Xaqiiji: http://zaad-login.example/verify\nMahadsanid", self.upload().json()["text"])
 
+    def test_amounts_are_returned_for_checking(self):
+        self.reply = transcript("Waxaan kuu diray boqol iyo konton doolar. Fadlan ii soo celi")
+        self.assertEqual([150], self.upload("voice_note", WAV).json()["amounts"])
+        self.assertIn("not as digits", self.sent[-1]["messages"][0]["content"])
+        self.reply = transcript("Salaan walaal")
+        self.assertEqual([], self.upload("voice_note", WAV).json()["amounts"])
+
     def test_uncertain_and_long_text_is_reported(self):
         self.reply = transcript("Noo soo dir [unclear] " + "a" * 1200)
         r = self.upload().json()
