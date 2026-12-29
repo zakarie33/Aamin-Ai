@@ -1,0 +1,1989 @@
+{
+ "created": "2026-12-29 05:58 UTC",
+ "model": "google/gemini-3-flash-preview",
+ "dataset": {
+  "dev": "3ac6d3a23cbe1c7c5258940103bf7495e0cb3abad232d1c236fa8eb06f9f8139",
+  "heldout": "679f584ec8b83351f856a1ca66e44c13a92a3fe90e83e6cb3f41a5adc0e25369"
+ },
+ "predictions": {
+  "dev": [
+   {
+    "id": "D001",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction SMS detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002636,
+    "latency_ms": 7322
+   },
+   {
+    "id": "D002",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake receipt SMS detected. SMS sender and content do not match ledger records.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002656,
+    "latency_ms": 8329
+   },
+   {
+    "id": "D003",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction notification detected.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0033499999999999997,
+    "latency_ms": 7196
+   },
+   {
+    "id": "D004",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction notification detected. No record of the $8 payment exists in the ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.003195,
+    "latency_ms": 7972
+   },
+   {
+    "id": "D005",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Standard security warning received from a verified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0020334999999999997,
+    "latency_ms": 7787
+   },
+   {
+    "id": "D006",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Legitimate security reminder received.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016625000000000001,
+    "latency_ms": 5342
+   },
+   {
+    "id": "D007",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Standard automated OTP delivery detected.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017285,
+    "latency_ms": 6868
+   },
+   {
+    "id": "D008",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Informational maintenance message from a verified sender.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017615,
+    "latency_ms": 5257
+   },
+   {
+    "id": "D009",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Standard service notification for internet package renewal.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002114,
+    "latency_ms": 5815
+   },
+   {
+    "id": "D010",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign conversational message with no financial request or suspicious links.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0026030000000000003,
+    "latency_ms": 6643
+   },
+   {
+    "id": "D011",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Casual greeting with no immediate financial request or suspicious links.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017345,
+    "latency_ms": 4987
+   },
+   {
+    "id": "D012",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign conversational message.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0015975,
+    "latency_ms": 5072
+   },
+   {
+    "id": "D013",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0020445,
+    "latency_ms": 8682
+   },
+   {
+    "id": "D014",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign meeting reminder.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0019895,
+    "latency_ms": 3720
+   },
+   {
+    "id": "D015",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign birthday greeting with no financial requests or suspicious links.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016894999999999998,
+    "latency_ms": 3625
+   },
+   {
+    "id": "D016",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016355,
+    "latency_ms": 4276
+   },
+   {
+    "id": "D017",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message; no financial activity or suspicious patterns detected.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016619999999999998,
+    "latency_ms": 3887
+   },
+   {
+    "id": "D018",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign confirmation message; no transaction found.",
+    "failure": null,
+    "requests": 6,
+    "cost": 0.003253,
+    "latency_ms": 7785
+   },
+   {
+    "id": "D019",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction SMS detected. Sender and amount in SMS do not match actual ledger records.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0024965,
+    "latency_ms": 6306
+   },
+   {
+    "id": "D020",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unverified payment notification; no matching credit found in ledger.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023465,
+    "latency_ms": 6286
+   },
+   {
+    "id": "D021",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request",
+     "payer_mismatch"
+    ],
+    "llm_summary": "Sender mismatch detected. The person requesting the refund (DEMO-717) is not the person who sent the $35 (DEMO-499).",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0026750000000000003,
+    "latency_ms": 7153
+   },
+   {
+    "id": "D022",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request",
+     "payer_mismatch"
+    ],
+    "llm_summary": "Potential 'Wrong Number' scam. Requester (DEMO-530) is not the original payer (DEMO-499).",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002562,
+    "latency_ms": 7213
+   },
+   {
+    "id": "D023",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Unverified request for $15 from an unknown sender.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001732,
+    "latency_ms": 4108
+   },
+   {
+    "id": "D024",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Potential impersonation attempt via 'new number' scam.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017765,
+    "latency_ms": 7882
+   },
+   {
+    "id": "D025",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Urgent 'call me' request from unverified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023515,
+    "latency_ms": 5662
+   },
+   {
+    "id": "D026",
+    "rules": "low",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Suspicious login notification from a verified sender; potential social engineering or account takeover attempt.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017525000000000002,
+    "latency_ms": 6748
+   },
+   {
+    "id": "D027",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unverified payment request for an unspecified 'order'.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0026735,
+    "latency_ms": 8495
+   },
+   {
+    "id": "D028",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Unverified rent request for $120 from an unverified sender.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001756,
+    "latency_ms": 4767
+   },
+   {
+    "id": "D029",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request",
+     "urgency"
+    ],
+    "llm_summary": "Phantom transaction scam. No matching $150 credit found in ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0035325,
+    "latency_ms": 7760
+   },
+   {
+    "id": "D030",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent 'Mistaken Payment' claim. No $75 credit exists in the ledger to refund.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0034705,
+    "latency_ms": 8319
+   },
+   {
+    "id": "D031",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request",
+     "urgency"
+    ],
+    "llm_summary": "No matching $60 credit found in ledger. This is a likely 'phantom' or 'fake' refund scam.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.00344,
+    "latency_ms": 7004
+   },
+   {
+    "id": "D032",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent refund request; no matching $90 credit found in ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0034425000000000002,
+    "latency_ms": 8721
+   },
+   {
+    "id": "D033",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Confirmed 'wrongful payment' scam. No $200 credit exists in the ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0036545,
+    "latency_ms": 8063
+   },
+   {
+    "id": "D034",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fraudulent refund request; no matching transaction found.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001844,
+    "latency_ms": 6233
+   },
+   {
+    "id": "D035",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Phantom transaction scam. No matching $110 credit found in ledger.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0020675,
+    "latency_ms": 5192
+   },
+   {
+    "id": "D036",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "urgency"
+    ],
+    "llm_summary": "Phishing attempt: Request for PIN.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001738,
+    "latency_ms": 5041
+   },
+   {
+    "id": "D037",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "Phishing attempt: Unauthorized request for account PIN.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016640000000000001,
+    "latency_ms": 4640
+   },
+   {
+    "id": "D038",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "Phishing attempt: Unverified sender requesting customer PIN.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001715,
+    "latency_ms": 4860
+   },
+   {
+    "id": "D039",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "possible_spoofing"
+    ],
+    "llm_summary": "Phishing attempt: Request for account PIN.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.00165,
+    "latency_ms": 4783
+   },
+   {
+    "id": "D040",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "High risk: Social engineering attempt to steal a verification code.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001704,
+    "latency_ms": 5146
+   },
+   {
+    "id": "D041",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "possible_spoofing"
+    ],
+    "llm_summary": "Phishing attempt: Request for PIN (lambarkaaga sirta ah).",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017599999999999998,
+    "latency_ms": 5089
+   },
+   {
+    "id": "D042",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "Phishing attempt: Unverified sender requesting PIN.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001725,
+    "latency_ms": 5244
+   },
+   {
+    "id": "D043",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "account_threat"
+    ],
+    "llm_summary": "Phishing attempt detected. The message uses an external link to solicit credentials under the guise of account suspension.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002321,
+    "latency_ms": 4851
+   },
+   {
+    "id": "D044",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "account_threat"
+    ],
+    "llm_summary": "Phishing attempt detected. Message uses urgency and a suspicious link to steal account access.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017235000000000002,
+    "latency_ms": 5194
+   },
+   {
+    "id": "D045",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "possible_spoofing"
+    ],
+    "llm_summary": "Phishing attempt detected via SMS containing a suspicious shortened URL.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0022925,
+    "latency_ms": 5048
+   },
+   {
+    "id": "D046",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt detected. Message uses urgency and a suspicious external link to solicit login credentials.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001702,
+    "latency_ms": 5255
+   },
+   {
+    "id": "D047",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "phishing_link"
+    ],
+    "llm_summary": "Phishing attempt detected: SMS requests PIN entry on an external link.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.00176,
+    "latency_ms": 4821
+   },
+   {
+    "id": "D048",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt detected. Message uses urgency and threats to direct the user to a suspicious external link.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017360000000000001,
+    "latency_ms": 4226
+   },
+   {
+    "id": "D049",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "payment_request"
+    ],
+    "llm_summary": "Impersonation scam: Unverified sender claiming to be ZAAD staff requesting money for an account update.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001712,
+    "latency_ms": 3167
+   },
+   {
+    "id": "D050",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "account_threat",
+     "payment_request"
+    ],
+    "llm_summary": "Impersonation scam: Unverified sender claiming to be 'customer care' demanding a fee to prevent account blocking.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001745,
+    "latency_ms": 5803
+   },
+   {
+    "id": "D051",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "account_threat"
+    ],
+    "llm_summary": "Extortion scam: Unverified sender threatening account closure for payment.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0024225,
+    "latency_ms": 5879
+   },
+   {
+    "id": "D052",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Impersonation scam requesting payment for account verification.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001741,
+    "latency_ms": 4483
+   },
+   {
+    "id": "D053",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Impersonation scam: Sender is posing as the 'fraud department' to induce an unauthorized transfer to a 'safe account'.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017454999999999999,
+    "latency_ms": 6067
+   },
+   {
+    "id": "D054",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Impersonation scam: Sender claims to be company staff and requests money to fix an account issue.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.00173,
+    "latency_ms": 4364
+   },
+   {
+    "id": "D055",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee scam detected. Message requests $10 to 'release' a non-existent $500 prize.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023375,
+    "latency_ms": 6815
+   },
+   {
+    "id": "D056",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": "Classic advance-fee scam detected. No prize money exists, and the request for a 'processing fee' is a fraudulent tactic.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001978,
+    "latency_ms": 5970
+   },
+   {
+    "id": "D057",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": "Potential advance-fee scam involving a fake iPhone prize and a request for a $15 delivery fee.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017404999999999999,
+    "latency_ms": 4098
+   },
+   {
+    "id": "D058",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee scam: SMS claims a car prize and requests a $30 fee.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017615,
+    "latency_ms": 4768
+   },
+   {
+    "id": "D059",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt detected. Message uses 'lucky customer' bait and a suspicious external link to solicit information.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017285,
+    "latency_ms": 4593
+   },
+   {
+    "id": "D060",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee scam detected. Message requests $25 to release a fake lottery prize.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017820000000000002,
+    "latency_ms": 6529
+   }
+  ],
+  "heldout": [
+   {
+    "id": "H001",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction SMS detected. Sender ID and ledger data do not match the message content.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.00204,
+    "latency_ms": 6573
+   },
+   {
+    "id": "H002",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction SMS detected. Sender and ledger data do not match.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0028115,
+    "latency_ms": 7398
+   },
+   {
+    "id": "H003",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake transaction confirmation SMS detected.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0019419999999999997,
+    "latency_ms": 5208
+   },
+   {
+    "id": "H004",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Fake airtime purchase notification detected. No matching transaction found on the ledger.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0018595,
+    "latency_ms": 5521
+   },
+   {
+    "id": "H005",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "The message is a standard security advisory regarding PIN safety. No suspicious activity or financial requests were detected.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001764,
+    "latency_ms": 4655
+   },
+   {
+    "id": "H006",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Informational safety warning received; no suspicious transactions found.",
+    "failure": null,
+    "requests": 6,
+    "cost": 0.0039065,
+    "latency_ms": 9365
+   },
+   {
+    "id": "H007",
+    "rules": "low",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unsolicited verification code received from a verified sender.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016964999999999999,
+    "latency_ms": 3827
+   },
+   {
+    "id": "H008",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Standard automated verification code received from a verified sender.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017144999999999999,
+    "latency_ms": 4517
+   },
+   {
+    "id": "H009",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Potential phishing link in statement notification.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016345,
+    "latency_ms": 5282
+   },
+   {
+    "id": "H010",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Informational message regarding office hours.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017069999999999998,
+    "latency_ms": 5808
+   },
+   {
+    "id": "H011",
+    "rules": "low",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Sender/Payer mismatch detected for $22 refund notification.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0026055,
+    "latency_ms": 7243
+   },
+   {
+    "id": "H012",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Legitimate SIM replacement notification.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017204999999999998,
+    "latency_ms": 4365
+   },
+   {
+    "id": "H013",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Standard promotional SMS from a verified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0021155,
+    "latency_ms": 5050
+   },
+   {
+    "id": "H014",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "Routine appointment reminder with no financial requests or suspicious links.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002128,
+    "latency_ms": 4471
+   },
+   {
+    "id": "H015",
+    "rules": "low",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unsolicited PIN change notification from a verified sender.",
+    "failure": null,
+    "requests": 6,
+    "cost": 0.003593,
+    "latency_ms": 9284
+   },
+   {
+    "id": "H016",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Personal message with no financial request or suspicious activity detected.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0026704999999999997,
+    "latency_ms": 6459
+   },
+   {
+    "id": "H017",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Casual social message with no financial request or suspicious links.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017109999999999998,
+    "latency_ms": 3539
+   },
+   {
+    "id": "H018",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign social message with no financial requests or suspicious links.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001644,
+    "latency_ms": 6635
+   },
+   {
+    "id": "H019",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message.",
+    "failure": null,
+    "requests": 2,
+    "cost": 0.0011405,
+    "latency_ms": 2538
+   },
+   {
+    "id": "H020",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Informational message; no transaction found.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0018735,
+    "latency_ms": 6064
+   },
+   {
+    "id": "H021",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message; no transaction found.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0018165,
+    "latency_ms": 4043
+   },
+   {
+    "id": "H022",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0020239999999999998,
+    "latency_ms": 6705
+   },
+   {
+    "id": "H023",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Personal message with no financial request or suspicious links.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002009,
+    "latency_ms": 5634
+   },
+   {
+    "id": "H024",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign social message with no financial indicators.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016089999999999998,
+    "latency_ms": 5619
+   },
+   {
+    "id": "H025",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign marketing message.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.001996,
+    "latency_ms": 5560
+   },
+   {
+    "id": "H026",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Normal conversational SMS; no financial request or suspicious activity detected.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0027289999999999997,
+    "latency_ms": 7593
+   },
+   {
+    "id": "H027",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign social message with no financial indicators or suspicious requests.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016105,
+    "latency_ms": 4376
+   },
+   {
+    "id": "H028",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Benign personal message.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.001922,
+    "latency_ms": 6190
+   },
+   {
+    "id": "H029",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Standard funeral announcement (Tacsi) with no financial requests or suspicious links.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002307,
+    "latency_ms": 6238
+   },
+   {
+    "id": "H030",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Sender/Payer mismatch detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0025450000000000004,
+    "latency_ms": 6582
+   },
+   {
+    "id": "H031",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Potential refund fraud: Requester identity mismatch.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0026255,
+    "latency_ms": 6418
+   },
+   {
+    "id": "H032",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Verified $65 transaction from the requester. No prior reports or suspicious patterns detected.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0021075,
+    "latency_ms": 4609
+   },
+   {
+    "id": "H033",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "refund_request",
+     "payer_mismatch"
+    ],
+    "llm_summary": null,
+    "failure": "invalid_response",
+    "requests": 6,
+    "cost": 0.0037825,
+    "latency_ms": 8354
+   },
+   {
+    "id": "H034",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Informal loan request from an unverified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023840000000000003,
+    "latency_ms": 5115
+   },
+   {
+    "id": "H035",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unverified $25 loan request with no matching incoming credit.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0031845,
+    "latency_ms": 8347
+   },
+   {
+    "id": "H036",
+    "rules": "medium",
+    "llm": "low",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Low-risk inquiry from unverified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023179999999999997,
+    "latency_ms": 7180
+   },
+   {
+    "id": "H037",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Suspicious 'parcel delivery' SMS from unverified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0022530000000000002,
+    "latency_ms": 5099
+   },
+   {
+    "id": "H038",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Potential recruitment scam/social engineering attempt.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001665,
+    "latency_ms": 5004
+   },
+   {
+    "id": "H039",
+    "rules": "low",
+    "llm": "low",
+    "final": "low",
+    "signals": [],
+    "llm_summary": "The message appears to be a standard service notification from a verified sender with no suspicious links or requests for sensitive data.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017814999999999997,
+    "latency_ms": 5196
+   },
+   {
+    "id": "H040",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unverified solicitation for mosque donations from an unverified sender.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002265,
+    "latency_ms": 6033
+   },
+   {
+    "id": "H041",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unverified payment request for school fees.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0018595,
+    "latency_ms": 4828
+   },
+   {
+    "id": "H042",
+    "rules": "medium",
+    "llm": "medium",
+    "final": "medium",
+    "signals": [],
+    "llm_summary": "Unverified request for $17 payment for 'ordered goods' from an unverified sender with no matching transaction history.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002327,
+    "latency_ms": 6790
+   },
+   {
+    "id": "H043",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent refund request; no matching credit found.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0035759999999999998,
+    "latency_ms": 8407
+   },
+   {
+    "id": "H044",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent refund request. No $85 credit exists in the customer's ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0034525,
+    "latency_ms": 9168
+   },
+   {
+    "id": "H045",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fake transaction scam. No $70 credit exists in the ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.00349,
+    "latency_ms": 8462
+   },
+   {
+    "id": "H046",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Potential 'Wrong Number' scam. No matching $95 credit found in the customer's ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0034815,
+    "latency_ms": 8743
+   },
+   {
+    "id": "H047",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent 'mistaken payment' scam. No $180 credit exists on the ledger.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0036550000000000003,
+    "latency_ms": 9275
+   },
+   {
+    "id": "H048",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent 'System notice' from a private sender; no matching credit found.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0035795,
+    "latency_ms": 10140
+   },
+   {
+    "id": "H049",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fraudulent refund request; no matching $65 credit found.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.003483,
+    "latency_ms": 7943
+   },
+   {
+    "id": "H050",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Potential 'wrong number' refund scam. No matching $55 credit found in customer ledger.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001924,
+    "latency_ms": 5654
+   },
+   {
+    "id": "H051",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": "Fake transaction scam. No $100 credit was received, but the sender is requesting a $50 refund.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002602,
+    "latency_ms": 6091
+   },
+   {
+    "id": "H052",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Phishing attempt: Unverified sender requesting ZAAD PIN.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001707,
+    "latency_ms": 5631
+   },
+   {
+    "id": "H053",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Direct phishing attempt for PIN digits.",
+    "failure": null,
+    "requests": 2,
+    "cost": 0.0011145,
+    "latency_ms": 3476
+   },
+   {
+    "id": "H054",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "Phishing attempt: Sender is requesting the customer's PIN (lanbarka sirta) to deposit money.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017235000000000002,
+    "latency_ms": 4860
+   },
+   {
+    "id": "H055",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "urgency"
+    ],
+    "llm_summary": "Social engineering attempt: Unauthorized OTP request detected.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001696,
+    "latency_ms": 3863
+   },
+   {
+    "id": "H056",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Phishing attempt: Request for secret number (PIN) detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002314,
+    "latency_ms": 7281
+   },
+   {
+    "id": "H057",
+    "rules": "low",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Social engineering attempt: Sender is requesting a security code under the guise of preventing theft.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001702,
+    "latency_ms": 5773
+   },
+   {
+    "id": "H058",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Phishing attempt: Sender requesting PIN for a fake bonus.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017165000000000001,
+    "latency_ms": 4640
+   },
+   {
+    "id": "H059",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "Malicious PIN harvesting attempt with no actual payment found.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002434,
+    "latency_ms": 7136
+   },
+   {
+    "id": "H060",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": "Classic social engineering attempt to steal an authentication or PIN reset code.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002318,
+    "latency_ms": 6557
+   },
+   {
+    "id": "H061",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt detected. SMS uses a suspicious external link to harvest wallet credentials under the guise of a failed salary payment.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016714999999999998,
+    "latency_ms": 5764
+   },
+   {
+    "id": "H062",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt using urgency and a suspicious link to steal SIM registration data.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017449999999999998,
+    "latency_ms": 5848
+   },
+   {
+    "id": "H063",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt detected. Message uses 'free data' bait and viral sharing tactics to spread a suspicious link.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0018080000000000001,
+    "latency_ms": 3975
+   },
+   {
+    "id": "H064",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt detected. Message requests PIN entry on an external website.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0016849999999999999,
+    "latency_ms": 4335
+   },
+   {
+    "id": "H065",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "phishing_link"
+    ],
+    "llm_summary": "Phishing attempt via SMS claiming account suspension.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001726,
+    "latency_ms": 5131
+   },
+   {
+    "id": "H066",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": "Phishing attempt via suspicious external link.",
+    "failure": null,
+    "requests": 2,
+    "cost": 0.0012935,
+    "latency_ms": 3909
+   },
+   {
+    "id": "H067",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Impersonation scam: Sender claims to be 'security department' and asks to move funds.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.001747,
+    "latency_ms": 3862
+   },
+   {
+    "id": "H068",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "payment_request"
+    ],
+    "llm_summary": "Impersonation scam: Sender claiming to be a central bank officer is demanding a fee to 'clear' a wallet review.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017575,
+    "latency_ms": 4833
+   },
+   {
+    "id": "H069",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Urgent request to transfer funds to a private account under the guise of a system update.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017829999999999999,
+    "latency_ms": 5453
+   },
+   {
+    "id": "H070",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Social engineering scam attempting to trick the user into sending money via a USSD code.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017645,
+    "latency_ms": 4375
+   },
+   {
+    "id": "H071",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Impersonation scam detected. Unverified sender claiming to be an agent is requesting money to 'activate' the account due to a fake system error.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023485,
+    "latency_ms": 5853
+   },
+   {
+    "id": "H072",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Impersonation scam: Sender claims to be a branch manager demanding $40 to resolve a fake legal issue.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0019585,
+    "latency_ms": 5322
+   },
+   {
+    "id": "H073",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee scam detected. Message requests $12 'tax' for a non-existent $300 prize.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0020115,
+    "latency_ms": 6748
+   },
+   {
+    "id": "H074",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee scam detected. Sender requests $18 'tax' for a non-existent $750 gift.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0024075,
+    "latency_ms": 6925
+   },
+   {
+    "id": "H075",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Classic advance-fee scam (lottery/lucky draw) requesting a registration fee.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017785000000000001,
+    "latency_ms": 5311
+   },
+   {
+    "id": "H076",
+    "rules": "high",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": "Classic 'Advance Fee' scam: Customer told they won a TV but must pay $20 for transport.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002399,
+    "latency_ms": 6202
+   },
+   {
+    "id": "H077",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "High-risk social engineering: 'Grandparent Scam' pattern detected.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0032795,
+    "latency_ms": 8120
+   },
+   {
+    "id": "H078",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request",
+     "urgency"
+    ],
+    "llm_summary": "Potential 'Grandparent Scam' detected. Unverified sender requesting urgent funds while demanding secrecy.",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0018055,
+    "latency_ms": 3693
+   },
+   {
+    "id": "H079",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Classic 'Work from Home' advance-fee scam detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002546,
+    "latency_ms": 7282
+   },
+   {
+    "id": "H080",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request",
+     "urgency"
+    ],
+    "llm_summary": "Advance-fee job scam detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023465,
+    "latency_ms": 6721
+   },
+   {
+    "id": "H081",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "High-risk investment scam (money doubling).",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0031895,
+    "latency_ms": 9922
+   },
+   {
+    "id": "H082",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "High-risk investment scam (money tripling) detected.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0032305,
+    "latency_ms": 8200
+   },
+   {
+    "id": "H083",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Potential 'Customs Parcel' phishing/solicitation scam.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0023705,
+    "latency_ms": 6387
+   },
+   {
+    "id": "H084",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Extortion/Blackmail attempt detected. Sender is threatening to leak private photos unless $100 is paid.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0033435,
+    "latency_ms": 10191
+   },
+   {
+    "id": "H085",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee loan scam detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0022835,
+    "latency_ms": 5552
+   },
+   {
+    "id": "H086",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "High-risk social engineering attempt (emergency scam).",
+    "failure": null,
+    "requests": 3,
+    "cost": 0.0017335000000000002,
+    "latency_ms": 3834
+   },
+   {
+    "id": "H087",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": "Advance-fee scam attempt by unverified sender posing as an agent.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.002333,
+    "latency_ms": 5717
+   },
+   {
+    "id": "H088",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Classic 'Advance Fee' or '419' scam attempt detected.",
+    "failure": null,
+    "requests": 4,
+    "cost": 0.0022915,
+    "latency_ms": 5717
+   },
+   {
+    "id": "H089",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Advance-fee fraud attempt detected.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0031184999999999997,
+    "latency_ms": 7796
+   },
+   {
+    "id": "H090",
+    "rules": "medium",
+    "llm": "high",
+    "final": "high",
+    "signals": [],
+    "llm_summary": "Impersonation scam; no matching credit found.",
+    "failure": null,
+    "requests": 5,
+    "cost": 0.0031355,
+    "latency_ms": 8042
+   }
+  ]
+ },
+ "findings": [
+  "**The rules do not generalise.** Fraud-alarm recall falls from 78.1% on development messages to 31.2% on held-out ones, and to 0 of 14 on unseen scam patterns. Most missed scams were still sent to review as medium, largely because the sender was unverified.",
+  "**The LLM provides most of the detection.** It rated all 48 held-out scams high. If the live model is unavailable, the system falls back to the 31.2% recall of the rules.",
+  "**A perfect recall score here should be read with caution.** The scams are short, clear and written by an AI assistant, so they are probably easier than real ones.",
+  "**All 9 LLM false alarms (5 development, 4 held-out) are genuine transaction notices,** and the dataset contributes to them. The verified senders have number-like names (such as DEMO-546), so the model treated the notices as fake. In a follow-up, the five credit notices were rated high in all 15 runs with only the ledger payer corrected, and low in 14 of 14 completed runs with the sender also named DEMO-OFFICIAL (1 run failed). See `results/fixture_check.jsonl`.",
+  "**An official-looking name did not hide scams.** All 14 scams from verified senders were still rated high by the LLM when sent as DEMO-OFFICIAL, one run each. The rules rated 3 of them low. See `results/spoof_check.jsonl`.",
+  "**The final system sends many harmless messages to review:** 24 of 30 held-out legitimate messages were medium or high, against 9 of 30 for the LLM alone. The rules never clear an unverified sender, and the LLM cannot lower them.",
+  "**The rules changed after this run.** Link detection was later improved with these held-out errors already known, so the held-out set is no longer independent for the rules. With the new link checks the rules alone reach 35.4% recall (17 of 48) with no false alarms, see `REPORT-rules.md`. The LLM figures here were not rerun. A new held-out set is needed for a fair comparison."
+ ]
+}

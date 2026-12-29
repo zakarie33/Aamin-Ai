@@ -1,0 +1,1982 @@
+{
+ "created": "2026-12-29 07:27 UTC",
+ "model": null,
+ "dataset": {
+  "dev": "3ac6d3a23cbe1c7c5258940103bf7495e0cb3abad232d1c236fa8eb06f9f8139",
+  "heldout": "679f584ec8b83351f856a1ca66e44c13a92a3fe90e83e6cb3f41a5adc0e25369"
+ },
+ "predictions": {
+  "dev": [
+   {
+    "id": "D001",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D002",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D003",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D004",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D005",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D006",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D007",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D008",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D009",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D010",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D011",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D012",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D013",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D014",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D015",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D016",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D017",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D018",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D019",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D020",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D021",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "refund_request",
+     "payer_mismatch"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D022",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "refund_request",
+     "payer_mismatch"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D023",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D024",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D025",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D026",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D027",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D028",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D029",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request",
+     "urgency"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D030",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D031",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request",
+     "urgency"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D032",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D033",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D034",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D035",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D036",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "urgency"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D037",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D038",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D039",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "possible_spoofing"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D040",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D041",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "possible_spoofing"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D042",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D043",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "account_threat"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D044",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "account_threat"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D045",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "possible_spoofing"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D046",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D047",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "phishing_link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D048",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D049",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D050",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "account_threat",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D051",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "account_threat"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D052",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D053",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D054",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D055",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D056",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D057",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D058",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D059",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "possible_spoofing"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "D060",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   }
+  ],
+  "heldout": [
+   {
+    "id": "H001",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H002",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H003",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H004",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H005",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H006",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H007",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H008",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H009",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H010",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H011",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H012",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H013",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H014",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H015",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H016",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H017",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H018",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H019",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H020",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H021",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H022",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H023",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H024",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H025",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H026",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H027",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H028",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H029",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H030",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H031",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H032",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H033",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "refund_request",
+     "payer_mismatch"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H034",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H035",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H036",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H037",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H038",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H039",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H040",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H041",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H042",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H043",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H044",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H045",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H046",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H047",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H048",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H049",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H050",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H051",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "refund_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H052",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H053",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H054",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H055",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request",
+     "urgency"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H056",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H057",
+    "rules": "low",
+    "llm": null,
+    "final": "low",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H058",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H059",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H060",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "credential_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H061",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H062",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H063",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H064",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link",
+     "possible_spoofing"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H065",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "phishing_link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H066",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "link"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H067",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H068",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "impersonation",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H069",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H070",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H071",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H072",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H073",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H074",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H075",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H076",
+    "rules": "high",
+    "llm": null,
+    "final": "high",
+    "signals": [
+     "advance_fee",
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H077",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H078",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request",
+     "urgency"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H079",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H080",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request",
+     "urgency"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H081",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H082",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H083",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H084",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H085",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H086",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H087",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [
+     "payment_request"
+    ],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H088",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H089",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   },
+   {
+    "id": "H090",
+    "rules": "medium",
+    "llm": null,
+    "final": "medium",
+    "signals": [],
+    "llm_summary": null,
+    "failure": null,
+    "requests": 0,
+    "cost": null,
+    "latency_ms": null
+   }
+  ]
+ }
+}
