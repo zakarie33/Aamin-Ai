@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ScanSearch, RadioTower, FolderOpen, ShieldAlert, Play, Square, RotateCcw, Plus, TriangleAlert, X, ArrowRight, ArrowDown, SkipForward, MessageSquare, Phone as PhoneIcon, Wallet} from 'lucide-react';
+import {ScanSearch, RadioTower, FolderOpen, ShieldAlert, MessagesSquare, Play, Square, RotateCcw, Plus, TriangleAlert, X, ArrowRight, ArrowDown, SkipForward, MessageSquare, Phone as PhoneIcon, Wallet} from 'lucide-react';
 import '@fontsource-variable/onest/wght.css';
 import '@fontsource/familjen-grotesk/600.css';
 import './style.css';
@@ -10,6 +10,7 @@ import Composer from './Composer.jsx';
 import Phone from './Phone.jsx';
 import Theatre, {Stages} from './Theatre.jsx';
 import Threats from './Threats.jsx';
+import Copilot, {useCopilot} from './Copilot.jsx';
 import CaseDetail from './CaseDetail.jsx';
 
 const IDLE = {active: [], stream: {running: false, stopping: false, incident: 0, total: 0}};
@@ -87,7 +88,7 @@ function CasesPage({cases, selected, select, activity, decide, busy, locked, ask
   return <>
     <header className="page-head with-action"><div><h1>{waiting ? `${waiting} case${waiting === 1 ? '' : 's'} need${waiting === 1 ? 's' : ''} your decision` : 'Cases'}</h1>
       <p>{cases.length} investigated, {held} simulated hold{held === 1 ? '' : 's'}. Only a person can hold a transfer or close a case.</p></div>
-      <button className="btn" onClick={askReset} disabled={busy || locked || !cases.length}><RotateCcw size={16}/>Reset demo</button></header>
+      {askReset && <button className="btn" onClick={askReset} disabled={busy || locked || !cases.length}><RotateCcw size={16}/>Reset demo</button>}</header>
     <div className="cases"><div className="case-side"><div className="seg" role="group" aria-label="Filter cases">{FILTERS.map(([id, label, f]) => <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label} <em>{cases.filter(f).length}</em></button>)}</div>
       {list.length ? <ul className="case-list">{list.map(x => <li key={x.id}><button aria-current={x.id === selected} onClick={() => pick(x.id)}>
         <Risk level={x.analysis.risk}>{x.analysis.risk}</Risk><b>{x.context.title}</b><p lang="so">{x.context.sms}</p><small>{statusNames[x.status]}, {time(x.created_at)}</small></button></li>)}</ul>
@@ -98,7 +99,7 @@ function CasesPage({cases, selected, select, activity, decide, busy, locked, ask
   </>;
 }
 
-const NAV = [['investigate', 'Investigate', ScanSearch], ['stream', 'Stream', RadioTower], ['cases', 'Cases', FolderOpen], ['threats', 'Threats', ShieldAlert]];
+const NAV = [['investigate', 'Investigate', ScanSearch], ['stream', 'Stream', RadioTower], ['cases', 'Cases', FolderOpen], ['threats', 'Threats', ShieldAlert], ['copilot', 'Copilot', MessagesSquare]];
 function App() {
   const [scenarios, setScenarios] = useState([]), [cases, setCases] = useState([]), [cfg, setCfg] = useState(null), [page, setPage] = useState('investigate');
   const [form, setForm] = useState({mode: 'text', scenario: '', sms: '', amount: '', device: 'Basic phone'}), [session, setSession] = useState(null);
@@ -107,6 +108,7 @@ function App() {
   const [threats, setThreats] = useState({threshold: 4, senders: []}), [sender, setSender] = useState(null);
   const loadThreats = () => api('/threats').then(setThreats).catch(() => { /* the next update retries */ });
   const openSender = id => { setSender(id); setPage('threats'); }, openCase = id => { setSelected(id); setPage('cases'); };
+  const copilot = useCopilot();
   const [runStart, setRunStart] = useState(() => Number(sessionStorage.getItem(RUN_KEY)) || 0);
   const reduced = useReducedMotion(), cursor = useRef(0), newest = useRef(0), fast = useRef(false), freshRun = useRef(false);
   const merge = items => { if (!items.length) return; newest.current = Math.max(newest.current, items.at(-1).id);
@@ -169,7 +171,7 @@ function App() {
   }
   async function reset() {
     setBusy(true);
-    try { await api('/cases', 'DELETE'); setCases([]); setActivity([]); setSelected(null); setSession(null); loadThreats(); } catch (e) { setError(e.message); } finally { setConfirm(false); setBusy(false); }
+    try { await api('/cases', 'DELETE'); setCases([]); setActivity([]); setSelected(null); setSession(null); copilot.clear(); loadThreats(); } catch (e) { setError(e.message); } finally { setConfirm(false); setBusy(false); }
   }
   const files = threats.senders.filter(t => t.red_file?.status === 'open').length, records = threats.senders;
   const waiting = cases.filter(isOpen).length, result = session?.result ? cases.find(c => c.id === session.result) : null;
@@ -183,10 +185,11 @@ function App() {
       {error && <div className="error" role="alert"><TriangleAlert size={18}/><span>{error}</span><button onClick={() => setError('')} aria-label="Dismiss"><X size={18}/></button></div>}
       {page === 'investigate' && <Workspace {...{session, setSession, scenarios, form, setForm, run, cfg, steps, decide, busy, reduced, activity, records, openSender}} play={manual} c={result}/>}
       {page === 'stream' && <StreamPage {...{live, toggle, incidents, cases, busy, openCase, openSender}} play={flow}/>}
-      {page === 'cases' && <CasesPage {...{cases, selected, activity, decide, busy, records, openSender}} select={setSelected} locked={live.stream.running || live.active.length > 0} askReset={() => setConfirm(true)}/>}
+      {page === 'cases' && <CasesPage {...{cases, selected, activity, decide, busy, records, openSender}} select={setSelected} locked={live.stream.running || live.active.length > 0} askReset={cfg?.public_demo ? null : () => setConfirm(true)}/>}
       {page === 'threats' && <Threats {...{threats, sender, busy, openCase}} select={setSender} decide={decideFile}/>}
+      {page === 'copilot' && <Copilot {...{copilot, cfg, openCase, openSender, reduced}} records={cases.length}/>}
     </main>
-    <footer>Aamin AI prototype. All people, payments and messages are made up. Not connected to any telecom, bank or wallet.</footer>
+    <footer>Aamin AI prototype. All people, payments and messages are made up. Not connected to any telecom, bank or wallet.{cfg?.public_demo && ' Public demo: use made-up data only. Your cases are private to this browser and are deleted after 7 days without use.'}</footer>
     {confirm && <Dialog title="Reset the demo?" onClose={() => setConfirm(false)} actions={<><button className="btn" onClick={() => setConfirm(false)}>Keep everything</button><button className="btn primary" onClick={reset} disabled={busy}>Reset demo</button></>}><p>This deletes every synthetic case, Red File, decision and recorded step on this computer.</p></Dialog>}
   </>;
 }

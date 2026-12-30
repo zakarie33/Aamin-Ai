@@ -19,6 +19,12 @@ echo Open http://127.0.0.1:8000 in your browser.
 echo To enable OpenRouter, configure the private .env file and restart.
 echo.
 ".venv\Scripts\python.exe" -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+if errorlevel 1 (
+  echo.
+  echo The server stopped with an error. If the message above mentions port 8000, an older
+  echo Aamin server is still running. Close its window, then run start.bat again.
+  pause
+)
 exit /b 0
 :fail
 echo Setup failed. Check your Python installation and internet connection.

@@ -15,14 +15,20 @@ def new_case_id():
 
 
 def active_cases():
+    """Running now in the current workspace."""
     with _lock:
-        return list(_active)
+        return [case for case, (_, path) in _active.items() if path == store.db_path()]
+
+
+def busy(path):
+    with _lock:
+        return any(used == path for _, used in _active.values())
 
 
 def reset():
     """Clear demo data unless an investigation could still write to it."""
     with _lock:
-        if _active:
+        if any(path == store.db_path() for _, path in _active.values()):
             return False
         store.reset()
         return True
@@ -50,12 +56,12 @@ def update_reputation(case):
         log.exception("Could not update the sender record")
 
 
-def investigate(ctx, *, source, case_id=None):
+def investigate(ctx, *, source, case_id=None, live=True):
     case_id = case_id or new_case_id()
     with _lock:
-        _active[case_id] = source
+        _active[case_id] = (source, store.db_path())
     try:
-        analysis = analyze(ctx, history=store.recent_records(),
+        analysis = analyze(ctx, history=store.recent_records(), live=live,
                            emit=lambda kind, **data: store.add_activity(case_id, kind, data))
         used = analysis["usage"]
         if used:

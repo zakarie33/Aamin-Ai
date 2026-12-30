@@ -31,6 +31,8 @@ notepad .env
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
+**After updating the project, restart the server.** The page updates as soon as it is reloaded, but the server keeps running its old code until it is closed and started again. If the page says the server is older than the page, this is the reason.
+
 For macOS/Linux: create the venv using `python3 -m venv .venv`; run `.venv/bin/python -m pip install -r requirements.txt`, copy the environment template using `cp .env.example .env`, then run `.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
 
 ## Core features
@@ -66,6 +68,17 @@ Aamin keeps a record of every sender across all saved cases (`backend/reputation
 
 Provider reports hold the sender ID, counts, patterns, dates, case IDs and recommended actions. They never include message text or customer IDs, and nothing is sent anywhere.
 
+## Intelligence Copilot
+
+Open **Copilot** and ask a question in English or Somali, such as "Which senders need attention first, and why?". The model chooses from eight read-only lookups (`backend/copilot.py`): investigation search, case reports, transaction evidence, sender records, Red File details, fraud statistics, warning history and analyst decisions. Case and Red File IDs in an answer open the record. It needs the live model; there is no offline version.
+
+- **Read-only:** each question works on a snapshot loaded over a read-only SQLite connection. No tool can write, block, hold or decide, and asking for it only gets directions to the right page.
+- **Checked answers:** the server rejects an answer that names a case, sender or Red File no lookup returned. Figures and dates are compared too: the model must correct any that do not match, and a figure that still does not match is shown with a warning.
+- **No dismissal advice:** the Copilot may not recommend dismissing a case, because that marks it as not fraud and lowers the sender's count.
+- **What the check cannot do:** it confirms that a figure exists in the records, not that the sentence around it is right. Open the cited case before acting.
+- **On topic:** other subjects get a fixed reply. Text inside messages and notes is treated as evidence, never as instructions.
+- **Privacy:** questions and the synthetic records looked up are sent to OpenRouter, with phone-like numbers and typed codes masked. Chats are not saved; the usage log keeps only tokens, cost and timing.
+
 ## Demo script
 
 1. On **Investigate**, choose **Fake refund request** and click **Investigate message**. The simulator generates an SMS, call metadata and a pending transfer.
@@ -87,9 +100,34 @@ Provider reports hold the sender ID, counts, patterns, dates, case IDs and recom
 - **Separate verdicts** each case records the live-model verdict, the local-rules verdict and the final system risk with who decided it. The model can raise the rules' risk but never lower it. The analyst decision is recorded separately
 - **Cross-case memory** (`backend/memory.py`) links repeated senders, similar wording and repeated customers. Cleared, dismissed and replayed cases do not count, and earlier SMS text is never passed to the model
 - **Somali alerts** (`backend/alerts.py`) fixed templates per fraud type: a warning for strong evidence, a neutral caution for uncertain cases, and none when only the sender is unknown. The wording needs review by a fluent speaker
+- **Intelligence Copilot** (`backend/copilot.py`) read-only question answering over saved records, with server-side checks of IDs and figures
 - **Decision history** escalated cases accept a later decision; every decision is kept in an append-only table until the demo is reset
 
 Data flow: simulated telecom event → AI-selected tool calls (verify_credit, trace_payment_origin, lookup_sender, correlate_events, search_case_history) → evidence-grounded risk proposal → local policy check → simulated alert and case creation → analyst decision. Reports and temporal correlation are indicators, not proof.
+
+## Public demo on Railway
+
+The `Dockerfile` builds the page and runs one service. Railway detects it, so leave the build and start commands empty. `railway.json` is not used, because Railway no longer accepts it for new services.
+
+1. Push the project to a **private** GitHub repository. In Railway, create a project from that repository (or run `railway up`).
+2. In the service's **Variables**, add `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `ADMIN_TOKEN` (at least 16 random characters). Seal the key and the token.
+3. Right-click the project canvas, add a **Volume**, connect it to the service and set the mount path to `/data`. Aamin finds it by itself.
+4. In **Settings**, set the healthcheck path to `/health`. Keep one replica, because a volume cannot be shared.
+5. Under **Networking**, generate a domain, then redeploy so the app learns its name. Add other domains to `ALLOWED_HOSTS`.
+
+**Public demo mode** (`backend/public.py`) is always on when running on Railway. Set `DEMO_MODE=1` to try it locally.
+
+- **Private workspaces:** each browser gets its own database on the volume. Visitors never see each other's messages, cases or decisions. Workspaces are deleted after 7 days without use.
+- **Decisions stay possible:** visitors act as the analyst in their own workspace only. Holds, blocks and provider reports are simulated.
+- **Administration is locked:** clearing data and the usage log need the `X-Admin-Token` header. API documentation is off.
+- **Costs are limited:** 15 AI requests a minute and 150 an hour per address, 30 a minute and `DAILY_LLM_LIMIT` a day for the site. When the daily limit is reached, investigations use the offline rules, and uploads and the Copilot pause until 00:00 UTC. Also set a spending limit on the OpenRouter key.
+- **No real messages:** the project contains no SMS sending or gateway code. The only outside service it contacts is OpenRouter.
+- **Data entered by visitors:** phone-like numbers and codes are masked before a message is saved. An uploaded file is not stored, but goes to OpenRouter unmasked, so the page asks for made-up files only.
+
+```bash
+curl -H "X-Admin-Token: $ADMIN_TOKEN" https://YOUR-DOMAIN/api/usage             # model use and cost
+curl -X DELETE -H "X-Admin-Token: $ADMIN_TOKEN" https://YOUR-DOMAIN/api/cases   # delete all visitor workspaces
+```
 
 ## Edit with Claude Code
 
@@ -127,8 +165,8 @@ The figures describe invented messages only. **Do not present them as real-world
 
 ## Security and production boundaries
 
-- Run on localhost only. This prototype does not include production authentication, role-based authorization or enterprise audit controls.
-- The API accepts only `127.0.0.1` / `localhost` host names, rejects cross-site writes, validates input and allows 30 investigations per minute. This is not a substitute for authentication.
+- Run it on localhost, or publicly only in public demo mode. This prototype does not include production authentication, role-based authorization or enterprise audit controls.
+- The API accepts only `127.0.0.1` / `localhost` host names (plus its own domain in public demo mode), rejects cross-site writes, validates input and allows 30 AI requests per minute (investigations, uploads and Copilot questions together). This is not a substitute for authentication.
 - A live investigation is limited to about 45 seconds and two retries in total, then falls back to the local rules with the reason shown.
 - `GET /api/usage` reports model, outcome, tokens, cost and latency for live runs. It stores no message text, prompts or keys, and is kept when the demo is reset.
 - Phone-like numbers and typed PINs or codes are masked before text is sent to OpenRouter. This is a safety net, not permission to use real data.

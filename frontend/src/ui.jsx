@@ -1,13 +1,14 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {capital, pause} from './investigation.js';
+import {errorText, LOST} from './errors.js';
 
 export async function api(path, method = 'GET', body) {
   let r;
   try { r = await fetch('/api' + path, {method, headers: {'Content-Type': 'application/json'}, ...(body !== undefined ? {body: JSON.stringify(body)} : {})}); }
-  catch { throw new Error('Aamin could not reach its server. Check that it is still running, then try again.'); }
+  catch { throw new Error(LOST); }
   if (!r.ok) {
     let msg; try { msg = (await r.json()).detail; } catch { /* not JSON */ }
-    throw new Error(typeof msg === 'string' ? msg : 'The request could not be completed. Check that the server is running.');
+    throw new Error(errorText(r.status, msg));
   }
   return r.json();
 }
@@ -24,9 +25,9 @@ export async function cleanImage(file) {
 export async function readFile(kind, file) {
   const body = kind === 'screenshot' ? await cleanImage(file) : file;
   let r; try { r = await fetch(`/api/extract/${kind}?synthetic=true`, {method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body}); }
-  catch { throw new Error('Aamin could not reach its server. Check that it is still running, then try again.'); }
+  catch { throw new Error(LOST); }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'The file could not be read.');
+  if (!r.ok) throw new Error(errorText(r.status, data.detail, 'The file could not be read.'));
   return data;
 }
 

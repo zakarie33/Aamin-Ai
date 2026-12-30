@@ -361,9 +361,10 @@ def describe_links(links):
     return [{"label": "Links", "detail": detail, "tone": "bad" if any(x["suspicious"] for x in links) else "warn"}]
 
 
-def analyze(ctx: dict[str, Any], *, client=None, history=(), emit=None):
-    """Investigate one incident. `emit(kind, **data)` receives each step as it actually happens."""
-    key, model = api_key(), model_name()
+def analyze(ctx: dict[str, Any], *, client=None, history=(), emit=None, live=True):
+    """Investigate one incident. `emit(kind, **data)` receives each step as it actually happens.
+    `live=False` uses the offline rules even when a key is configured, for example when a daily limit is reached."""
+    key, model = api_key() if live else "", model_name()
     trace, results = [], {}
     llm = failure = usage = provisional = None
 

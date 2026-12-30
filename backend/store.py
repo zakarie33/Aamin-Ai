@@ -2,6 +2,7 @@ import json
 import sqlite3
 import os
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -9,7 +10,33 @@ from . import memory
 
 OPEN_STATUSES = {"review", "escalated"}
 ROOT = Path(__file__).resolve().parents[1]
-DB = Path(os.environ.get("AAMIN_DB_PATH", str(ROOT / "data" / "aamin.sqlite3")))
+# Railway announces an attached volume in RAILWAY_VOLUME_MOUNT_PATH; anything outside it is lost on redeploy.
+DB = Path(os.environ.get("AAMIN_DB_PATH") or Path(os.environ.get("RAILWAY_VOLUME_MOUNT_PATH") or ROOT / "data") / "aamin.sqlite3")
+_workspace = ContextVar("aamin_workspace", default=None)
+
+def db_path():
+    """The database of the current request: a visitor's workspace in the public demo, otherwise the main one."""
+    return _workspace.get() or DB
+
+@contextmanager
+def workspace(path):
+    """Use another database inside this block. None selects the main one."""
+    token = _workspace.set(path)
+    try:
+        yield
+    finally:
+        _workspace.reset(token)
+
+_read_only = ContextVar("aamin_read_only", default=False)
+
+@contextmanager
+def read_only():
+    """Inside this block SQLite itself refuses every write, whatever the calling code does."""
+    token = _read_only.set(True)
+    try:
+        yield
+    finally:
+        _read_only.reset(token)
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -17,8 +44,12 @@ def now():
 @contextmanager
 def connect():
     """One transaction. sqlite3's own context manager commits but never closes the file."""
-    DB.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB, timeout=10)
+    if _read_only.get():
+        conn = sqlite3.connect(db_path().resolve().as_uri() + "?mode=ro", timeout=10, uri=True)
+    else:
+        path = db_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(path, timeout=10)
     try:
         conn.row_factory = sqlite3.Row
         with conn:
@@ -99,8 +130,8 @@ def save(case_id, context, analysis):
         c.execute("INSERT INTO cases VALUES (?, ?, ?, ?, ?, ?, ?)",
                   (case_id, timestamp, json.dumps(context, ensure_ascii=False),
                    json.dumps(analysis, ensure_ascii=False), status, None, timestamp))
-        if analysis.get("usage"):
-            _log_usage(c, case_id, analysis["usage"], timestamp)
+    if analysis.get("usage"):
+        log_usage(case_id, analysis["usage"])
     return get(case_id)
 
 def _log_usage(c, case_id, usage, timestamp):
@@ -111,12 +142,20 @@ def _log_usage(c, case_id, usage, timestamp):
                       {**usage, "created_at": timestamp, "case_id": case_id})
 
 def log_usage(label, usage):
-    """Model use outside an investigation, such as reading a screenshot."""
-    with connect() as c:
+    """Always in the main database, so the total and the daily limit cover every workspace."""
+    with workspace(None), connect() as c:
         _log_usage(c, label, usage, now())
 
-def usage_report(limit=50):
+def usage_since(day):
+    with workspace(None), connect() as c:
+        return c.execute("SELECT COUNT(*) FROM llm_usage WHERE created_at >= ?", (day,)).fetchone()[0]
+
+def case_count():
     with connect() as c:
+        return c.execute("SELECT COUNT(*) FROM cases").fetchone()[0]
+
+def usage_report(limit=50):
+    with workspace(None), connect() as c:
         totals = dict(c.execute("""SELECT COUNT(*) AS runs, COALESCE(SUM(outcome='completed'), 0) AS completed,
             COALESCE(SUM(outcome='failed'), 0) AS failed, COALESCE(SUM(requests), 0) AS requests,
             COALESCE(SUM(retries), 0) AS retries, SUM(prompt_tokens) AS prompt_tokens,

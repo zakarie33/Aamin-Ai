@@ -19,3 +19,19 @@ data/
 __pycache__/
 *.pyc
 node_modules/
+
+# Private media
+uploads/
+recordings/
+*.wav
+*.mp3
+*.ogg
+*.opus
+*.m4a
+*.flac
+
+# Other credential files
+*.p12
+*.pfx
+credentials*.json
+secrets/

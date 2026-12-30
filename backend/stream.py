@@ -4,6 +4,7 @@ Nothing here connects to a network. The feed plays a fixed synthetic list once a
 also bounds how many live-model investigations one start can cause.
 """
 import logging
+from contextvars import copy_context
 from threading import Event, Lock, Thread
 
 from . import pipeline, store
@@ -15,6 +16,7 @@ log = logging.getLogger("uvicorn.error")
 class Stream:
     def __init__(self, interval=2.0):
         self.interval = interval
+        self.may_use_model = lambda: True  # asked before each incident
         self._stop, self._lock, self._thread = Event(), Lock(), None
         self._position = 0
 
@@ -24,7 +26,7 @@ class Stream:
                 return False
             self._stop.clear()
             self._position = 0
-            self._thread = Thread(target=self._play, name="aamin-stream", daemon=True)
+            self._thread = Thread(target=copy_context().run, args=(self._play,), name="aamin-stream", daemon=True)
             self._thread.start()
             return True
 
@@ -61,4 +63,4 @@ class Stream:
             event["timestamp"] = store.now()
             store.add_activity(case_id, "event", event)
             received += 1
-        pipeline.investigate(ctx, source="stream", case_id=case_id)
+        pipeline.investigate(ctx, source="stream", case_id=case_id, live=self.may_use_model())
