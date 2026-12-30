@@ -113,7 +113,7 @@ The `Dockerfile` builds the page and runs one service. Railway detects it, so le
 2. In the service's **Variables**, add `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `ADMIN_TOKEN` (at least 16 random characters). Seal the key and the token.
 3. Right-click the project canvas, add a **Volume**, connect it to the service and set the mount path to `/data`. Aamin finds it by itself.
 4. In **Settings**, set the healthcheck path to `/health`. Keep one replica, because a volume cannot be shared.
-5. Under **Networking**, generate a domain, then redeploy so the app learns its name. Add other domains to `ALLOWED_HOSTS`.
+5. Under **Networking**, generate a domain. `aamin-ai-production.up.railway.app` is accepted by default. For any other domain, add its full name to `ALLOWED_HOSTS` (separated by commas, no wildcards) and redeploy. An unlisted name gets `Invalid host header`.
 
 **Public demo mode** (`backend/public.py`) is always on when running on Railway. Set `DEMO_MODE=1` to try it locally.
 

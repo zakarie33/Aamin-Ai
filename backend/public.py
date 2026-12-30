@@ -22,6 +22,8 @@ from .stream import Stream
 log = logging.getLogger("uvicorn.error")
 LOCAL_HOSTS = {"127.0.0.1", "localhost"}
 HEALTH_HOST = "healthcheck.railway.app"
+# Built in because RAILWAY_PUBLIC_DOMAIN is missing from a container started before its domain was generated.
+SITE_HOSTS = {"aamin-ai-production.up.railway.app"}
 COOKIE = "aamin_visitor"
 COOKIE_SECONDS = 30 * 86400
 IDLE_SECONDS = 7 * 86400     # unused workspaces are deleted after this
@@ -48,11 +50,13 @@ def enabled():
 
 
 def hosts():
-    """Host names this app answers to."""
+    """Exact host names this app answers to. ALLOWED_HOSTS adds more, separated by commas; wildcards are ignored.
+    Outside public mode only local names count, because the app has no login."""
     names = set(LOCAL_HOSTS)
     if enabled():
+        names |= SITE_HOSTS
         for value in [os.getenv("RAILWAY_PUBLIC_DOMAIN", ""), *os.getenv("ALLOWED_HOSTS", "").split(",")]:
-            value = value.strip().lower()
+            value = value.strip(" \t\r\n\"'").lower()
             if value and "*" not in value:
                 names.add(hostname(value.split("://")[-1].split("/")[0]) or value)
     return names

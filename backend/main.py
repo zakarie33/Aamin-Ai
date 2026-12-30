@@ -38,6 +38,9 @@ async def lifespan(app):
     reputation.sync_all()
     if public.enabled():
         log.info("Public demo mode: private workspaces, administrator token %s.", "set" if os.getenv("ADMIN_TOKEN") else "NOT set, so administration is off")
+        log.info("Accepted host names: %s", ", ".join(sorted(public.hosts())))
+        if "*" in os.getenv("ALLOWED_HOSTS", ""):
+            log.warning("ALLOWED_HOSTS entries with * are ignored. List each host name in full.")
         if os.getenv("RAILWAY_PROJECT_ID") and not os.getenv("RAILWAY_VOLUME_MOUNT_PATH"):
             log.warning("No Railway volume is attached. All data will be lost at the next deployment.")
     elif os.getenv("AAMIN_STREAM_AUTOSTART", "").strip() == "1":

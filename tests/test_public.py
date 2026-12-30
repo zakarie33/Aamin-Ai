@@ -129,6 +129,34 @@ class PublicTests(unittest.TestCase):
         self.assertEqual(403, a.post("/api/run", json={}, headers={"Origin": "https://evil.example"}).status_code)
         self.assertEqual(200, a.post("/api/run", json={"scenario_id": "fake_refund"}, headers={"Origin": "https://" + SITE}).status_code)
 
+    def test_production_domain_works_without_any_host_setting(self):
+        """Regression: the live site answered every request with "Invalid host header"."""
+        production = "aamin-ai-production.up.railway.app"
+        with patch.dict(os.environ, {"RAILWAY_PUBLIC_DOMAIN": "", "ALLOWED_HOSTS": "", "DEMO_MODE": "", "RAILWAY_PROJECT_ID": "p"}):
+            self.assertEqual({production, "localhost", "127.0.0.1"}, public.hosts())
+            a = self.visitor(open_page=False)
+            for host in (production, production.upper(), production + ":443", "localhost", "127.0.0.1:8000"):
+                with self.subTest(host=host):
+                    self.assertEqual(200, a.get("/", headers={"Host": host}).status_code)
+                    self.assertEqual(200, a.get("/health", headers={"Host": host}).status_code)
+            for host in ("evil.example", "other.up.railway.app", "x." + production, production + ".evil.example", "evil" + production, SITE):
+                with self.subTest(host=host):
+                    r = a.get("/", headers={"Host": host, "X-Forwarded-Host": production})
+                    self.assertEqual((400, "Invalid host header"), (r.status_code, r.json()["detail"]))
+            a.get("/", headers={"Host": production})
+            for origin, status in (("https://" + production, 200), ("https://evil.example", 403)):
+                r = a.post("/api/run", json={"scenario_id": "fake_refund"}, headers={"Host": production, "Origin": origin, "Cookie": f"{public.COOKIE}={'a' * 48}"})
+                self.assertEqual(status, r.status_code, r.text)
+
+    def test_allowed_hosts_setting(self):
+        base = public.LOCAL_HOSTS | public.SITE_HOSTS
+        for value, extra in (("a.example, B.example:443", {"a.example", "b.example"}), ("https://a.example/", {"a.example"}), ('"a.example"', {"a.example"}),
+                             ("*", set()), ("*.up.railway.app,a.example", {"a.example"}), (" , ", set())):
+            with self.subTest(value=value), patch.dict(os.environ, {"RAILWAY_PUBLIC_DOMAIN": "", "ALLOWED_HOSTS": value}):
+                self.assertEqual(base | extra, public.hosts())
+        with patch.dict(os.environ, {"DEMO_MODE": "", "RAILWAY_PROJECT_ID": "", "ALLOWED_HOSTS": "a.example"}):
+            self.assertEqual(public.LOCAL_HOSTS, public.hosts())  # a local copy never answers to a public name
+
     def test_health_reports_a_broken_database(self):
         a = self.visitor()
         with patch.object(store, "usage_since", side_effect=OSError("private path")):
